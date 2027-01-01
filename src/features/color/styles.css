@@ -1,0 +1,77 @@
+/* color */
+.wheels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 10px;
+}
+.picks {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.picks button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  height: 26px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+.picks button[aria-selected='true'] {
+  background: var(--hover);
+  color: var(--text);
+}
+.picks i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.picks .rainbow i {
+  background: conic-gradient(#f55, #ff5, #5f5, #5ff, #55f, #f5f, #f55);
+}
+.plot {
+  position: relative;
+}
+.tone .grid {
+  fill: none;
+  stroke: #ffffff14;
+  vector-effect: non-scaling-stroke;
+}
+.tone .trace {
+  fill: none;
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+.plot > b {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -6px;
+  border: 2px solid #111111;
+  border-radius: 50%;
+  background: #fff;
+  cursor: move;
+  touch-action: none;
+}
+.tone .spectrum {
+  display: block;
+  height: 6px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f33, #ff3, #3f3, #3ff, #33f, #f3f, #f33);
+}
+.scopes canvas {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: #060708;
+}
+.overlay .grid {
+  stroke: #ffffff5c;
+}

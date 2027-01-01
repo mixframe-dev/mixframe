@@ -1,0 +1,748 @@
+.tracks {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hover) transparent;
+}
+.card.audio > button:first-child {
+  height: 44px;
+  aspect-ratio: auto;
+}
+.lasso {
+  z-index: 6;
+}
+.clip.original {
+  box-shadow: inset 0 0 0 1.5px #ffffff90;
+}
+.clip .reuse {
+  color: inherit;
+  opacity: 0.8;
+}
+.clip.grouped {
+  border-bottom: 2px dashed color-mix(in srgb, #fff 60%, transparent);
+}
+.tracks {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.lengths {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  min-height: 100%;
+}
+.ruler {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  display: flex;
+  height: 24px;
+  flex: none;
+  background: var(--surface);
+}
+.scale {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+}
+.scale span {
+  position: absolute;
+  bottom: 4px;
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+}
+.row.audio {
+  height: 42px;
+}
+.row.rest {
+  flex: 1;
+  min-height: 30px;
+}
+.row.rest span {
+  display: block;
+  padding: 12px;
+  color: var(--faint);
+  pointer-events: none;
+}
+.slivers {
+  position: absolute;
+  top: 3px;
+  cursor: pointer;
+}
+.clip.audio {
+  --tone: var(--clip-audio);
+}
+.clip.broken {
+  --tone: var(--danger);
+}
+.clip.dragging {
+  z-index: 4;
+  box-shadow: var(--shadow);
+  cursor: grabbing;
+  opacity: 0.88;
+}
+.film {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  color: #ffffff9c;
+  pointer-events: none;
+}
+.clip:is(.video, .image, .audio) .title {
+  max-width: calc(100% - 6px);
+  margin: 3px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #0009;
+}
+.trim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 8px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.trim.start {
+  left: 0;
+}
+.trim.end {
+  right: 0;
+}
+.clip:is(:hover, .selected) .trim::after {
+  content: '';
+  position: absolute;
+  top: 30%;
+  bottom: 30%;
+  left: 3px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 2px #000;
+}
+.join {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--line);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.row:hover .join,
+.join:focus-visible,
+.join.set {
+  opacity: 1;
+}
+.join.set {
+  background: var(--text);
+  color: var(--surface);
+}
+.join .icon {
+  width: 14px;
+  height: 14px;
+}
+.row.keys {
+  height: 26px;
+}
+.row.keys :is(.lane, .head) {
+  border-top-color: transparent;
+}
+.row:where(.keys) .head {
+  padding-left: 26px;
+}
+.row.keys.graph {
+  height: 134px;
+}
+.row.keys.graph .head {
+  align-items: flex-start;
+  padding-top: 6px;
+}
+.lane .span {
+  position: absolute;
+  top: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hover);
+}
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  width: 0;
+  pointer-events: none;
+}
+.playhead::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  bottom: 0;
+  left: -0.75px;
+  width: 1.5px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px #0005;
+}
+.snapline {
+  position: absolute;
+  top: 24px;
+  bottom: 0;
+  z-index: 4;
+  width: 1px;
+  background: #ff4fa3;
+  pointer-events: none;
+}
+.fresh {
+  position: sticky;
+  bottom: 8px;
+  left: calc(var(--head) + 12px);
+  z-index: 6;
+  width: max-content;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+@media (pointer: coarse) {
+  .trim {
+    width: 18px;
+  }
+  .trim.start::after {
+    left: 4px !important;
+  }
+  .trim.end::after {
+    right: 4px;
+    left: auto !important;
+  }
+  .join {
+    opacity: 1;
+  }
+}
+.phone .row:not(.keys) .head .name {
+  display: none;
+}
+.phone .row.keys {
+  height: 32px;
+}
+.phone .row.keys .key,
+.phone .row.keys .span {
+  margin-top: 3px;
+}
+.phone .row.keys.graph {
+  height: 134px;
+}
+.phone .row.keys .head {
+  position: sticky;
+  padding: 0 4px 0 8px;
+}
+.phone .row.keys .head .name {
+  font-size: 11px;
+}
+.phone .row.keys .head button {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  opacity: 0;
+}
+.attributes {
+  outline: none;
+}
+.attributes input {
+  accent-color: var(--accent);
+}
+.attributes p {
+  margin-bottom: 10px;
+}
+.attributes label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+}
+.attributes label.off {
+  opacity: 0.4;
+}
+.clip.working {
+  --tone: var(--accent);
+  background: color-mix(in srgb, var(--tone) 26%, #1a1a1a);
+}
+.clip.unfinished {
+  background: repeating-linear-gradient(-45deg, #33363d 0 8px, #2a2d33 8px 16px);
+}
+.fillup {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: width 0.3s;
+}
+.fillup.busy {
+  width: 100%;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--accent) 45%, transparent),
+      transparent
+    )
+    0 0 / 50% 100% no-repeat;
+  animation: sweep 1.4s linear infinite;
+}
+.other {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 1.5px;
+  opacity: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fillup.busy {
+    animation: none;
+  }
+}
+
+/* cutting tools */
+.tracks.tool-razor .clip,
+.tracks.tool-razor .trim {
+  cursor: crosshair;
+}
+.tracks.tool-slip .clip,
+.tracks.tool-slide .clip {
+  cursor: ew-resize;
+}
+.tracks:is(.tool-ripple, .tool-roll, .tool-rate) :is(.clip, .trim) {
+  cursor: col-resize;
+}
+.tracks.tool-forward .clip {
+  cursor: e-resize;
+}
+.hint {
+  position: absolute;
+  z-index: 30;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--ground);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translate(12px, 14px);
+}
+.scale .range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-right: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  pointer-events: none;
+}
+.gap {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(-45deg, var(--hover) 0 6px, transparent 6px 12px);
+  pointer-events: none;
+}
+.source video.sound {
+  display: none;
+}
+.ghost {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  z-index: 6;
+  overflow: hidden;
+  padding: 2px 8px;
+  border: 1.5px solid var(--accent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 38%, var(--surface));
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ghost.insert {
+  border-style: dashed;
+  box-shadow: -3px 0 0 var(--accent);
+}
+.spot {
+  position: absolute;
+  top: 0;
+  z-index: 3;
+  width: 8px;
+  height: 9px;
+  margin-left: -4px;
+  border-radius: 0 0 4px 4px;
+  background: var(--c);
+}
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0 -3px -4px;
+}
+.lower > .tracks {
+  min-width: 0;
+}
+.loud {
+  position: absolute;
+  z-index: 4;
+  top: 1px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #ff3b30;
+  box-shadow: 0 0 0 1px #0008;
+  cursor: pointer;
+}
+.loud::after {
+  content: '';
+  position: absolute;
+  inset: -4px -3px;
+}
+.scale .loud {
+  top: auto;
+  bottom: 0;
+}
+
+/* transitions on the timeline */
+.blend {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #ffffff80;
+  border-radius: 4px;
+  background: linear-gradient(to top right, #ffffff70 49.5%, #1111118c 50.5%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px #000c;
+  cursor: pointer;
+  touch-action: none;
+}
+.blend.tail {
+  background: linear-gradient(to bottom right, #ffffff70 49.5%, #1111118c 50.5%);
+}
+.blend.both {
+  background: linear-gradient(to top right, #ffffff60 49%, #fff 49% 51%, #1111118c 51%);
+}
+.blend.head {
+  background: linear-gradient(to bottom right, #111111a0 49.5%, #ffffff38 50.5%);
+}
+.blend.tail {
+  background: linear-gradient(to bottom left, #111111a0 49.5%, #ffffff38 50.5%);
+}
+.blend:hover {
+  border-color: #fff;
+}
+.blend.on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.blend span {
+  overflow: hidden;
+  margin-bottom: 2px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #000a;
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.blend .pull {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.blend .pull.left {
+  left: 0;
+}
+.blend .pull.right {
+  right: 0;
+}
+.blend:is(:hover, .on) .pull::after {
+  content: '';
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 3px;
+  width: 2px;
+  border-radius: 2px;
+  background: #fff;
+}
+.phone .blend .pull {
+  width: 14px;
+}
+.aim {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  z-index: 5;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  pointer-events: none;
+}
+.blend .pull.outer::after {
+  display: none;
+}
+.tracks:not(.tool-select) .blend {
+  pointer-events: none;
+}
+.bins .card.audio > button:first-child {
+  height: auto;
+  aspect-ratio: 4/3;
+}
+.clip.labeled {
+  border-bottom: 3px solid var(--tone);
+}
+.clip.fixed {
+  cursor: default;
+}
+.clip.fixed .trim {
+  display: none;
+}
+.tracks {
+  border-radius: 0;
+  background: none;
+}
+.ruler {
+  height: 26px;
+  background: var(--surface);
+}
+.scale {
+  background: repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--text) 20%, transparent) 0 1px,
+      transparent 1px var(--minor, 20px)
+    )
+    0 100% / 100% 4px no-repeat;
+}
+.scale span {
+  top: auto;
+  bottom: 0;
+  height: 7px;
+  padding: 0;
+  border-left: 1px solid color-mix(in srgb, var(--text) 40%, transparent);
+}
+.scale span b {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 10.5px;
+  line-height: 14px;
+  transform: translateX(-50%);
+}
+.scale span:first-child b {
+  transform: none;
+}
+.row.audio {
+  height: 46px;
+}
+.row:not(.rest, .keys) .lane::before {
+  content: '';
+  position: absolute;
+  inset: 2px 0;
+  border-radius: calc(var(--radius) * 0.55);
+  background: var(--lane);
+  pointer-events: none;
+}
+.row.keys {
+  height: 26px;
+}
+.row.keys.graph {
+  height: 134px;
+}
+.clip.audio {
+  background: color-mix(in srgb, var(--tone) 34%, #10201a);
+}
+.clip.audio .film {
+  color: var(--tone);
+}
+.clip.dragging {
+  box-shadow: var(--shadow);
+}
+.clip:is(.video, .image, .audio) .title {
+  right: 0;
+  max-width: none;
+  margin: 0;
+  padding: 4px 9px 10px;
+  border-radius: 0;
+  background: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.clip:is(:hover, .selected) .trim::after {
+  top: 26%;
+  bottom: 26%;
+  width: 3.5px;
+  border-radius: 4px;
+  box-shadow: 0 0 3px #0008;
+}
+.clip.selected .trim::after {
+  background: #fff;
+}
+.blend,
+.blend.head,
+.blend.tail,
+.blend.both {
+  top: 2px;
+  bottom: 2px;
+  border: 0;
+  border-radius: calc(var(--radius) * 0.5);
+  box-shadow: inset 0 0 0 0.5px #ffffff66;
+}
+.blend.both {
+  background: linear-gradient(to top right, #ffffff4d 49.6%, #ffffffc0 49.6% 50.4%, #00000059 50.4%);
+}
+.blend.head {
+  background: linear-gradient(to bottom right, #0009 49.6%, #ffffff26 50.4%);
+}
+.blend.tail {
+  background: linear-gradient(to bottom left, #0009 49.6%, #ffffff26 50.4%);
+}
+.blend:hover {
+  box-shadow: inset 0 0 0 1px #fff;
+}
+.blend.on {
+  box-shadow: inset 0 0 0 2.5px var(--pick);
+}
+.blend span {
+  margin-bottom: 4px;
+  background: none;
+  font-weight: 600;
+}
+.playhead::before {
+  top: 12px;
+  left: -1px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--playhead);
+  box-shadow: none;
+}
+/* tools */
+.tool-hand :is(.scale, .clip, .lane, .trim, .blend) {
+  cursor: grab !important;
+}
+.tool-hand:active :is(.scale, .clip, .lane) {
+  cursor: grabbing !important;
+}
+.tool-zoom :is(.scale, .clip, .lane, .trim) {
+  cursor: zoom-in !important;
+}
+.tool-forward :is(.clip, .lane, .trim) {
+  cursor: e-resize;
+}
+.tool-backward :is(.clip, .lane, .trim) {
+  cursor: w-resize;
+}
+.clip.audio {
+  background: linear-gradient(
+    color-mix(in srgb, var(--tone) 78%, #0b1512),
+    color-mix(in srgb, var(--tone) 46%, #0b1512)
+  );
+}
+.clip.audio .film {
+  color: color-mix(in srgb, var(--tone) 45%, #fff);
+}
+.clip:is(.video, .image) .film {
+  top: 18px;
+  height: calc(100% - 18px);
+}
+.clip:is(.video, .image, .audio) .title {
+  padding: 0 8px;
+  background: none;
+  line-height: 18px;
+  text-shadow: 0 1px 1px #0006;
+}
+@supports (color: oklch(from red l c h)) {
+  .clip:not(.audio) {
+    color: oklch(from var(--tone) clamp(0, (0.735 - l) * 1000, 1) 0 0);
+  }
+  .clip:not(.audio) .title {
+    text-shadow: none;
+  }
+}
+/* M and S on audio tracks stay in view, like in the mixer. */
+.editor .row .head button.letter {
+  position: static;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: 3px;
+  padding: 0;
+  border-radius: 5px;
+  background: var(--hover);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 1;
+}
+.editor .row .head button.letter:hover {
+  color: var(--text);
+}
+.editor .row .head button.letter.mute.on {
+  background: #e5533d;
+  color: #fff;
+}
+.editor .row .head button.letter.solo.on {
+  background: #e8c547;
+  color: #221c00;
+}
+.row.silent .clip {
+  opacity: 0.45;
+}
+@media (hover: hover) {
+  .editor:not(.simple, .phone) .row:not(:hover) .head:not(:focus-within) button:not(.on, .letter) {
+    pointer-events: none;
+  }
+}
+.editor .row .head button.eye.alone {
+  color: #e8c547;
+}
+.phone .row {
+  height: 52px;
+}
+.clip:is(.video, .image) .title {
+  background: linear-gradient(#0009, transparent);
+}

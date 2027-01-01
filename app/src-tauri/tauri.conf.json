@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Mixframe",
+  "version": "0.37.0",
+  "identifier": "dev.mixframe.app",
+  "build": { "frontendDist": "../dist", "devUrl": "http://localhost:5180", "beforeDevCommand": "npm run dev:page", "beforeBuildCommand": "npm run page" },
+  "app": {
+    "windows": [{ "create": false, "label": "main", "title": "Mixframe", "width": 1600, "height": 1000, "minWidth": 900, "minHeight": 600, "backgroundColor": "#161616", "useHttpsScheme": true }],
+    "security": {
+      "csp": {
+        "default-src": "'self'", "script-src": "'self' 'wasm-unsafe-eval' blob:", "worker-src": "'self' blob:", "style-src": "'self' 'unsafe-inline'", "font-src": "'self' data: blob: https: disk: http://disk.localhost https://disk.localhost",
+        "img-src": "* data: blob: disk:", "media-src": "* data: blob: disk:", "connect-src": "* data: blob: ipc: disk:", "object-src": "'none'", "base-uri": "'none'", "form-action": "'none'"
+      },
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true, "targets": "all", "category": "Video", "copyright": "© 2026 Mixframe", "license": "FSL-1.1-MIT", "licenseFile": "../../LICENSE", "publisher": "Mixframe", "homepage": "https://mixframe.dev",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "fileAssociations": [{ "ext": ["mixframe"], "name": "Mixframe project", "description": "Mixframe project", "role": "Editor", "mimeType": "application/x-mixframe", "exportedType": { "identifier": "dev.mixframe.app.project", "conformsTo": ["public.json"] } }],
+    "macOS": { "minimumSystemVersion": "14.0", "entitlements": "Entitlements.plist", "signingIdentity": "-" },
+    "iOS": { "minimumSystemVersion": "26.0" }
+  }
+}

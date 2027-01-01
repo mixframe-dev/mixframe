@@ -1,0 +1,127 @@
+.editor.suite {
+  display: block;
+  padding: 0;
+  overflow: auto;
+}
+.suite main {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1120px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: clamp(28px, 7cqw, 72px) clamp(18px, 5cqw, 48px);
+  transition: opacity 0.25s;
+}
+.suite h1 {
+  margin: 0 0 clamp(20px, 4cqw, 36px);
+  font-size: clamp(24px, 3.6cqw, 34px);
+  font-weight: 650;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+}
+.suite h2 {
+  margin: clamp(32px, 5cqw, 52px) 0 14px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.suite button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.suite-problem {
+  margin: 0 0 18px;
+  color: var(--danger);
+}
+.suite-apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+.suite .suite-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.suite .suite-app:hover {
+  background: var(--raised);
+}
+.suite .suite-app:active {
+  transform: scale(0.99);
+}
+.suite-app svg {
+  width: 100%;
+  height: auto;
+  max-height: 230px;
+}
+.suite-words {
+  display: grid;
+  gap: 3px;
+  padding: 4px 22px 22px;
+}
+.suite-words b {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+}
+.suite-words small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.suite-app .spinner {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+.suite-recents {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 18px 14px;
+}
+.suite-recents button {
+  display: grid;
+  min-width: 0;
+}
+.suite-shot {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+.suite-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.2s;
+}
+.suite-recents button:hover img {
+  filter: brightness(1.1);
+}
+.suite-recents b {
+  overflow: hidden;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.suite-recents small {
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .suite * {
+    transition: none !important;
+  }
+}

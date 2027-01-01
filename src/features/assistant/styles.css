@@ -1,0 +1,165 @@
+.idea {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: none;
+  padding: 12px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--raised);
+  text-align: left;
+}
+.idea:hover {
+  background: var(--hover);
+}
+.idea > .icon {
+  color: var(--accent);
+}
+.idea > .icon + span {
+  flex: 1;
+}
+.idea :is(strong, small) {
+  display: block;
+}
+.idea strong {
+  font-weight: 600;
+}
+.idea small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.idea em {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.message {
+  line-height: 1.5;
+  user-select: text;
+  -webkit-user-select: text;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.message.user {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 8px 12px;
+  border-radius: 13px 13px 4px 13px;
+  background: var(--raised);
+}
+.message.error {
+  color: var(--danger);
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.step .icon {
+  width: 15px;
+  height: 15px;
+}
+.message .button {
+  display: block;
+  height: 24px;
+  margin: 4px 0 0 -8px;
+  padding: 0 14px;
+  color: var(--accent);
+}
+.composer {
+  position: relative;
+  flex: none;
+  margin: 0 8px 8px;
+}
+.composer textarea {
+  display: block;
+  min-height: 76px;
+  padding-right: 48px;
+  border-radius: 13px;
+  resize: none;
+}
+.round {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.round:disabled {
+  background: var(--hover);
+  color: var(--faint);
+}
+.phone :is(input[type='text'], input[type='search'], select, .composer textarea, .field textarea) {
+  font-size: 16px;
+}
+
+/* models, projects and commands */
+.composer .quiet {
+  background: none;
+  color: var(--muted);
+}
+.composer .quiet:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.composer:has(.quiet) textarea {
+  padding-right: 78px;
+}
+.composer .quiet:not(:last-child) {
+  right: 50px;
+}
+.talk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 12px 8px;
+  padding: 9px 9px 9px 14px;
+  border-radius: 10px;
+  background: var(--raised);
+}
+.talk span {
+  flex: 1;
+}
+.talk i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: beat 1.1s ease-in-out infinite alternate;
+}
+.talk i:is(.connecting, .thinking) {
+  background: var(--faint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .talk i {
+    animation: none;
+  }
+}
+.idea {
+  padding: 13px 14px;
+  border-radius: calc(var(--radius) * 0.85);
+  background: var(--raised);
+}
+.composer {
+  margin: 0 12px 12px;
+}
+.composer textarea {
+  min-height: 84px;
+  padding: 12px 48px 12px 14px;
+  border-radius: calc(var(--radius) * 1.2);
+}
+.round {
+  background: var(--fill);
+}

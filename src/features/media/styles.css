@@ -1,0 +1,616 @@
+.panel.left > .scroll:has(.project) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.scroll:has(.project) > .built,
+.project {
+  flex: 1;
+  min-height: 0;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.project > .library {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 -14px;
+  padding: 0 14px 16px;
+}
+.project .switch {
+  align-self: stretch;
+  margin: 0;
+}
+.project .switch button {
+  flex: 1;
+}
+.binbar {
+  display: flex;
+  gap: 2px;
+}
+.binbar .search {
+  flex: 1;
+  min-width: 60px;
+  margin-right: 4px;
+}
+.binbar .button {
+  flex: none;
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  overflow: auto hidden;
+  color: var(--faint);
+}
+.crumbs button {
+  flex: none;
+  max-width: 130px;
+  padding: 2px 5px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.crumbs button:hover {
+  color: var(--text);
+}
+.crumbs [aria-current='true'] {
+  color: var(--text);
+  font-weight: 600;
+}
+.crumbs .icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  transform: rotate(-90deg);
+}
+.making {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -14px;
+  padding: 4px 6px 4px 14px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.making span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.making b {
+  color: var(--text);
+  font-weight: 500;
+}
+.making small {
+  font-variant-numeric: tabular-nums;
+}
+.making i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.2s linear;
+}
+.bins {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 -14px;
+  padding: 2px 14px 16px;
+  outline: none;
+}
+.bins.aimed {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.binrow {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  height: 34px;
+  align-items: center;
+  border: 0;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}
+.binrow.titles {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  border-bottom: 1px solid var(--line);
+}
+.titles button {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 27px;
+  padding: 0 6px;
+  border: 0;
+  background: var(--surface);
+  color: var(--faint);
+  font-size: 11px;
+  text-align: left;
+}
+.titles button.on {
+  color: var(--text);
+}
+.titles .icon {
+  width: 12px;
+  height: 12px;
+}
+.titles .name {
+  padding-left: 32px;
+}
+.bins .binrow > span {
+  overflow: hidden;
+  padding: 0 6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bins .binrow > .name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  background: inherit;
+  color: var(--text);
+}
+.bins .binrow .name b {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+.bins .binrow .icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--muted);
+}
+.bins .binrow:hover {
+  background: var(--raised);
+}
+.bins .binrow.on {
+  background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+}
+.bins .aimed {
+  outline: 1.5px solid var(--accent);
+  outline-offset: -1.5px;
+}
+.bins .binrow.off .duration {
+  color: var(--danger);
+}
+input.rename {
+  height: 22px !important;
+  padding: 0 5px !important;
+  font-size: 12px;
+}
+.card input.rename {
+  margin-top: 3px;
+}
+.bins .card.on > button:first-child {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.bins .card.on .name {
+  color: var(--text);
+}
+.bins .card.aimed > button:first-child {
+  background: color-mix(in srgb, var(--accent) 35%, var(--raised));
+}
+.bins .card.aimed {
+  outline: 0;
+}
+.bins .card > button:first-child > .icon {
+  width: 34px;
+  height: 34px;
+}
+.card .times {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: #000a;
+  color: #fff;
+  font-size: 10px;
+}
+.bins .cards {
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  min-height: 100%;
+  align-content: start;
+}
+.project > .library > * {
+  flex: none;
+}
+.bins .binrow .poster {
+  width: 44px;
+  height: 26px;
+  border-radius: 4px;
+  background: var(--raised);
+}
+.bins .card .poster {
+  position: absolute;
+  inset: 0;
+}
+.bins .card .poster .icon {
+  width: 34px;
+  height: 34px;
+}
+.binrow.titles {
+  height: 28px;
+}
+.titles > span {
+  position: relative;
+  display: flex;
+  overflow: visible !important;
+  height: 100%;
+  padding: 0 !important;
+}
+.titles > span > button {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.titles > .name > button {
+  padding-left: 32px;
+}
+.titles .on button {
+  color: var(--text);
+}
+.stretch {
+  position: absolute;
+  top: 4px;
+  right: -3px;
+  bottom: 4px;
+  z-index: 2;
+  width: 7px;
+  cursor: col-resize;
+  touch-action: none;
+}
+.stretch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: 1px;
+  background: var(--line);
+}
+.stretch:hover::after {
+  background: var(--accent);
+}
+.card .name .dot {
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: 0;
+}
+.bins .binrow .can {
+  cursor: text;
+}
+.bins .binrow :is(.label, .good) {
+  cursor: pointer;
+}
+.bins .binrow .tags em {
+  margin-right: 4px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: var(--hover);
+  color: var(--text);
+  font-size: 11px;
+  font-style: normal;
+}
+.bins .binrow input.cell {
+  width: 100%;
+}
+.menu.fields {
+  gap: 0;
+  width: 260px;
+  max-height: 460px;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+.menu.fields header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu.fields .scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 -12px;
+  padding: 0 12px;
+}
+.menu.fields fieldset {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+}
+.menu.fields legend {
+  color: var(--faint);
+  font-size: 11px;
+}
+.menu.fields .check {
+  height: 26px;
+}
+.menu.fields .check .button {
+  margin-left: auto;
+}
+.menu.fields form {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.item-editor {
+  display: flex;
+  flex-direction: column;
+  width: 420px;
+  max-height: calc(100% - 40px);
+}
+.item-editor .scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 -20px;
+  padding: 0 20px;
+}
+.item-editor .swatches {
+  flex-wrap: wrap;
+}
+.item-editor .verdict {
+  margin-top: 14px;
+}
+.item-editor .verdict button {
+  flex: 1;
+  width: auto;
+  cursor: pointer;
+}
+.item-editor dl {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 5px 10px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.item-editor dt {
+  color: var(--faint);
+}
+.item-editor dd {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bins .binrow > span {
+  height: 100%;
+  line-height: 34px;
+}
+.bins .binrow input.cell {
+  line-height: normal;
+}
+.bins .binrow > span > .icon {
+  height: 100%;
+}
+
+/* A row that goes on fades out where it is cut. */
+.chips {
+  mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+  padding-right: 18px;
+}
+.card .name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.3;
+  white-space: normal;
+}
+.editor :is(.panel, .timeline, .dock, .dock .button, .menu, .dialog, .clip, .card > button, .field) {
+  corner-shape: superellipse(1.35);
+}
+.shelf {
+  gap: 14px;
+}
+.project {
+  gap: 12px;
+}
+.project > .library {
+  margin: 0 -16px;
+  padding: 2px 16px 20px;
+}
+.bins {
+  margin: 0 -16px;
+  padding: 2px 16px 20px;
+}
+.project .switch {
+  align-items: stretch;
+}
+
+/* cards and lists */
+.chips {
+  margin: 0 -16px;
+  padding: 0 16px;
+  gap: 6px;
+}
+.chips button {
+  height: 28px;
+  border-radius: var(--pill);
+  background: var(--raised);
+  color: var(--text);
+  padding: 0 12px;
+  font-weight: 500;
+}
+.chips [aria-pressed='true'] {
+  background: var(--text) !important;
+  color: var(--surface) !important;
+}
+.add {
+  grid-template-columns: auto auto 1fr;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: calc(var(--radius) * 0.85);
+  background: var(--raised);
+  color: var(--accent);
+}
+.add:hover {
+  background: var(--hover);
+}
+.add .icon {
+  grid-row: auto;
+  color: inherit;
+}
+.add small {
+  margin-left: auto;
+}
+.cards {
+  gap: 14px 10px;
+}
+.card > button:first-child {
+  border-radius: calc(var(--radius) * 0.75);
+  background: var(--raised);
+}
+.card > button:first-child:hover {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.card .name {
+  margin-top: 6px;
+  color: var(--text);
+  font-size: 12px;
+}
+.card em {
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  border-radius: var(--pill);
+  background: #0009;
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 500;
+}
+.binrow {
+  height: 40px;
+  border-radius: calc(var(--radius) * 0.6);
+  background: var(--surface);
+  font-size: 13px;
+}
+.bins .binrow .name b {
+  font-weight: 500;
+}
+.bins .binrow:hover {
+  background: var(--raised);
+}
+.bins .binrow.on {
+  background: var(--fill);
+  color: var(--on-accent);
+}
+.bins .binrow.on .name {
+  color: var(--on-accent);
+}
+.binrow.titles {
+  height: 28px;
+  border-radius: 0;
+  font-weight: 500;
+}
+.bins .binrow > span:not(.name) {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.bins:not(:has(button.twist)) i.twist {
+  display: none;
+}
+.bins:not(:has(button.twist)) .titles .name {
+  padding-left: 6px;
+}
+/* clip colors */
+.clip-colors {
+  width: 360px;
+}
+.clip-colors:focus {
+  outline: none;
+}
+.clip-colors header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.clip-colors header h2 {
+  margin: 0;
+}
+.kinds {
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: calc(var(--radius) * 0.85);
+  background: var(--raised);
+}
+.pickkind {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.pickkind span {
+  flex: 1;
+  font-weight: 500;
+}
+.pickkind small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.sample {
+  width: 34px;
+  height: 20px;
+  border-radius: calc(var(--radius) * 0.4);
+  box-shadow:
+    inset 0 0 0 0.5px #fff5,
+    inset 0 1px 0 #ffffff40;
+}
+.kind .any {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+}
+.kind .any input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.kind .any .icon {
+  width: 17px;
+  height: 17px;
+}
+.clip-colors footer {
+  justify-content: space-between;
+}
+.project {
+  animation: fade-in 0.26s ease-out;
+}

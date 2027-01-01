@@ -1,0 +1,215 @@
+/* dialogue and voices */
+.backdrop.clear {
+  background: #0000002e;
+}
+.speak {
+  width: 430px;
+}
+.speak > * + * {
+  margin-top: 12px;
+}
+.speak textarea,
+.voices textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--raised);
+  color: var(--text);
+  line-height: 1.45;
+  resize: vertical;
+}
+.speak .switch {
+  margin: 12px 0 0;
+}
+.whose {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.whose > .bare {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.whose > span:not(.icon) {
+  flex: 1;
+  min-width: 0;
+}
+.whose b {
+  display: block;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.whose small {
+  color: var(--muted);
+}
+.speak .field-row {
+  color: var(--muted);
+}
+.speak .field-row .switch {
+  margin-top: 6px;
+}
+.speak .listen {
+  justify-content: center;
+}
+.speak .pair {
+  margin-bottom: 0;
+}
+.speak .pair label {
+  min-width: 0;
+}
+.speak .note {
+  color: var(--muted);
+}
+.speak .note.error {
+  color: var(--danger);
+}
+.speak footer {
+  align-items: center;
+}
+.speak footer .keep {
+  margin-right: auto;
+  margin-left: -14px;
+  color: var(--muted);
+}
+.diff {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--ground);
+  font-weight: 400;
+  line-height: 1.6;
+}
+.diff ins {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 34%, transparent);
+  text-decoration: none;
+}
+.diff del {
+  color: var(--faint);
+}
+.dialog.voices {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, calc(100% - 32px));
+  height: min(620px, calc(100% - 40px));
+  padding: 20px 22px;
+  outline: none;
+}
+.dialog.voices.adding {
+  width: 430px;
+  height: auto;
+}
+.voices header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.voices header h2 {
+  flex: 1;
+  margin: 0;
+}
+.voices .find {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.voices .find .search {
+  flex: 1;
+  min-width: 60px;
+  border: 0;
+  background: var(--raised);
+}
+.voices .find select {
+  width: 150px;
+}
+.voice-list {
+  flex: 1;
+  margin: 0 -10px;
+  padding: 0 0 10px;
+  overflow: auto;
+}
+.voice-list h3 {
+  margin: 14px 10px 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.voice-list .note {
+  padding: 14px 10px;
+  color: var(--muted);
+}
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
+  gap: 2px;
+}
+.voice.playing > .regular {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.voice .who {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.voice .who b {
+  display: block;
+  overflow: hidden;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.voice .who small {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.voices form > * + * {
+  margin-top: 14px;
+}
+.voices form > label:not(.check) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+}
+.voices form label :is(input, select) {
+  color: var(--text);
+}
+.voices .lead {
+  color: var(--muted);
+  font-weight: 400;
+}
+.voices .sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.voices .sources .active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.voices .check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.phone .speak {
+  width: min(430px, 94vw);
+}
+.phone .voices .find {
+  flex-wrap: wrap;
+}

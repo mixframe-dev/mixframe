@@ -1,0 +1,365 @@
+{
+  "updated": "2026-12-30",
+  "services": {
+    "openai": {
+      "chat": [
+        { "id": "gpt-6.3-astra", "label": "GPT-6.3 Astra", "note": "The most capable" },
+        { "id": "gpt-6.2-sol", "label": "GPT-6.2 Sol" },
+        { "id": "gpt-6.1-terra", "label": "GPT-6.1 Terra", "note": "Cheaper" },
+        { "id": "gpt-6-luna", "label": "GPT-6 Luna", "note": "The cheapest" }
+      ],
+      "transcription": [
+        { "id": "whisper-1", "label": "Whisper", "note": "Times every word", "until": "2027-02-26" },
+        { "id": "gpt-transcribe", "label": "GPT-Transcribe", "note": "More accurate, without word times" }
+      ],
+      "speech": [
+        {
+          "id": "gpt-4o-mini-tts",
+          "label": "GPT-4o mini TTS",
+          "until": "2027-01-06",
+          "voices": [
+            "alloy",
+            "ash",
+            "ballad",
+            "coral",
+            "echo",
+            "fable",
+            "nova",
+            "onyx",
+            "sage",
+            "shimmer",
+            "verse"
+          ]
+        }
+      ],
+      "image": [
+        {
+          "id": "gpt-image-2.6-sunburst",
+          "label": "GPT Image 2.6 Sunburst",
+          "note": "The most detailed",
+          "fields": {
+            "references": { "kind": "image", "list": true, "most": 16 },
+            "quality": { "choices": ["low", "medium", "high"], "default": "high" },
+            "background": { "choices": ["auto", "opaque", "transparent"], "default": "auto" }
+          }
+        },
+        {
+          "id": "gpt-image-2.6-flare",
+          "label": "GPT Image 2.6 Flare",
+          "note": "Faster",
+          "fields": {
+            "references": { "kind": "image", "list": true, "most": 16 },
+            "quality": { "choices": ["low", "medium", "high"], "default": "high" },
+            "background": { "choices": ["auto", "opaque", "transparent"], "default": "auto" }
+          }
+        }
+      ],
+      "imageEdit": [
+        {
+          "id": "gpt-image-2.6-sunburst",
+          "label": "GPT Image 2.6 Sunburst",
+          "note": "The most detailed",
+          "fields": {
+            "references": { "kind": "image", "list": true, "most": 15 },
+            "quality": { "choices": ["low", "medium", "high"], "default": "high" },
+            "background": { "choices": ["auto", "opaque", "transparent"], "default": "auto" }
+          }
+        },
+        {
+          "id": "gpt-image-2.6-flare",
+          "label": "GPT Image 2.6 Flare",
+          "note": "Faster",
+          "fields": {
+            "references": { "kind": "image", "list": true, "most": 15 },
+            "quality": { "choices": ["low", "medium", "high"], "default": "high" },
+            "background": { "choices": ["auto", "opaque", "transparent"], "default": "auto" }
+          }
+        }
+      ]
+    },
+    "anthropic": {
+      "chat": [
+        { "id": "claude-opus-5-6", "label": "Claude Opus 5.6" },
+        { "id": "claude-fable-5-2", "label": "Claude Fable 5.2", "note": "For the hardest work" },
+        { "id": "claude-sonnet-5-6", "label": "Claude Sonnet 5.6", "note": "Faster" },
+        { "id": "claude-haiku-5-5", "label": "Claude Haiku 5.5", "note": "The cheapest" }
+      ]
+    },
+    "gemini": {
+      "chat": [
+        { "id": "gemini-4-neon", "label": "Gemini 4 Neon", "note": "The most capable" },
+        { "id": "gemini-helium", "label": "Gemini Helium" },
+        { "id": "gemini-3.8-flash", "label": "Gemini 3.8 Flash", "note": "Faster" }
+      ],
+      "transcription": [
+        { "id": "gemini-transcribe-1", "label": "Gemini Transcribe 1", "note": "Times every word" }
+      ],
+      "speech": [
+        {
+          "id": "gemini-3.8-flash-tts",
+          "label": "Gemini 3.8 Flash TTS",
+          "voices": [
+            "Kore",
+            "Puck",
+            "Charon",
+            "Zephyr",
+            "Fenrir",
+            "Leda",
+            "Orus",
+            "Aoede",
+            "Callirrhoe",
+            "Autonoe",
+            "Enceladus",
+            "Iapetus",
+            "Umbriel",
+            "Algieba",
+            "Despina",
+            "Erinome",
+            "Algenib",
+            "Rasalgethi",
+            "Laomedeia",
+            "Achernar",
+            "Alnilam",
+            "Schedar",
+            "Gacrux",
+            "Pulcherrima",
+            "Achird",
+            "Zubenelgenubi",
+            "Vindemiatrix",
+            "Sadachbia",
+            "Sadaltager",
+            "Sulafat"
+          ]
+        },
+        {
+          "id": "gemini-3.8-flash-lite-tts",
+          "label": "Gemini 3.8 Flash-Lite TTS",
+          "note": "Cheaper",
+          "voices": ["Kore", "Puck", "Charon", "Zephyr", "Fenrir", "Leda", "Orus", "Aoede"]
+        }
+      ],
+      "image": [
+        {
+          "id": "gemini-nano-banana-3",
+          "label": "Nano Banana 3",
+          "fields": { "references": { "kind": "image", "list": true, "most": 14 } }
+        },
+        {
+          "id": "gemini-3-pro-image",
+          "label": "Nano Banana Pro",
+          "note": "For 4K and layouts",
+          "fields": { "references": { "kind": "image", "list": true, "most": 14 } }
+        }
+      ],
+      "imageEdit": [
+        {
+          "id": "gemini-nano-banana-3",
+          "label": "Nano Banana 3",
+          "fields": { "references": { "kind": "image", "list": true, "most": 13 } }
+        },
+        {
+          "id": "gemini-3-pro-image",
+          "label": "Nano Banana Pro",
+          "note": "For 4K and layouts",
+          "fields": { "references": { "kind": "image", "list": true, "most": 13 } }
+        }
+      ],
+      "video": [
+        {
+          "id": "gemini-omni-1.2-flash",
+          "label": "Gemini Omni 1.2 Flash",
+          "note": "With sound",
+          "fields": {
+            "duration": { "kind": "integer", "choices": [3, 5, 8, 10, 12, 15] },
+            "ratio": { "choices": ["auto", "16:9", "9:16"] }
+          },
+          "fix": { "references": { "kind": "image", "list": true, "most": 7 } }
+        }
+      ],
+      "videoFromImage": [
+        {
+          "id": "gemini-omni-1.2-flash",
+          "label": "Gemini Omni 1.2 Flash",
+          "note": "With sound",
+          "fields": { "duration": { "kind": "integer", "choices": [3, 5, 8, 10, 12, 15] } }
+        }
+      ],
+      "music": [
+        { "id": "lyria-4", "label": "Lyria 4", "note": "Whole songs" },
+        { "id": "lyria-3-clip-preview", "label": "Lyria 3 Clip", "note": "30 seconds" }
+      ]
+    },
+    "huggingface": {
+      "chat": [
+        { "id": "zai-org/GLM-5.4", "label": "GLM 5.4", "note": "The most capable" },
+        { "id": "moonshotai/Kimi-K3.1-Pro", "label": "Kimi K3.1 Pro", "note": "Sees pictures" },
+        { "id": "Qwen/Qwen4-35B-A3B", "label": "Qwen4 35B", "note": "Fast, sees pictures" },
+        { "id": "deepseek-ai/DeepSeek-V4.1-Flash", "label": "DeepSeek V4.1 Flash", "note": "Cheap" },
+        { "id": "google/gemma-4-31B-it", "label": "Gemma 4 31B", "note": "Sees pictures" },
+        {
+          "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "label": "NemoChonk Flash 422B",
+          "note": "Mistral, preview"
+        },
+        { "id": "Qwen/Qwen3.8-27B", "label": "Qwen3.8 27B", "note": "Small, sees pictures" }
+      ],
+      "transcription": [
+        { "id": "openai/whisper-large-v3", "label": "Whisper large v3", "note": "Times every word" },
+        { "id": "openai/whisper-large-v3-turbo", "label": "Whisper large v3 turbo", "note": "Faster" }
+      ],
+      "speech": {
+        "only": true,
+        "models": [
+          { "id": "ResembleAI/chatterbox", "label": "Chatterbox" },
+          { "id": "ResembleAI/chatterbox-turbo", "label": "Chatterbox Turbo", "note": "Faster" },
+          { "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "label": "Qwen3 TTS" },
+          { "id": "mistralai/Voxtral-4B-TTS-2603", "label": "Voxtral 4B TTS" },
+          { "id": "canopylabs/orpheus-3b-0.1-ft", "label": "Orpheus 3B" }
+        ]
+      },
+      "image": [
+        { "id": "Qwen/Qwen-Image-2512", "label": "Qwen Image 2512" },
+        { "id": "krea/Krea-2-Turbo", "label": "Krea 2 Turbo", "note": "Fast" },
+        { "id": "Tongyi-MAI/Z-Image-Turbo", "label": "Z-Image Turbo", "note": "Fast" },
+        { "id": "black-forest-labs/FLUX.1-Krea-dev", "label": "FLUX.1 Krea" },
+        {
+          "id": "spaces/MiniMaxAI/minimax-h3-image",
+          "label": "MiniMax H3 Image",
+          "note": "A Space by MiniMax"
+        }
+      ],
+      "imageEdit": [
+        {
+          "id": "black-forest-labs/flux-3-image-klein",
+          "label": "FLUX 3 Image Klein",
+          "note": "Up to ten pictures"
+        },
+        { "id": "Qwen/Qwen-Image-Edit-2511", "label": "Qwen Image Edit 2511" },
+        { "id": "black-forest-labs/FLUX.2-dev", "label": "FLUX.2 dev" },
+        { "id": "black-forest-labs/FLUX.2-klein-9B", "label": "FLUX.2 Klein 9B", "note": "Faster" },
+        { "id": "black-forest-labs/FLUX.2-klein-4B", "label": "FLUX.2 Klein 4B", "note": "The fastest" },
+        {
+          "id": "spaces/MiniMaxAI/minimax-h3-image",
+          "label": "MiniMax H3 Image",
+          "note": "A Space by MiniMax"
+        }
+      ],
+      "video": [
+        { "id": "MiniMaxAI/MiniMax-H3", "label": "MiniMax H3", "note": "With sound" },
+        { "id": "Wan-AI/Wan2.2-T2V-A14B", "label": "Wan 2.2" },
+        { "id": "tencent/HunyuanVideo-1.5", "label": "HunyuanVideo 1.5" },
+        { "id": "Lightricks/LTX-2.5", "label": "LTX 2.5", "soon": true },
+        {
+          "id": "spaces/multimodalart/minimax-h3-reference",
+          "label": "MiniMax H3 with references",
+          "note": "A Space: up to nine images, a sound and a video"
+        },
+        {
+          "id": "spaces/hugging-apps/magi-2-zerogpu",
+          "label": "MAGI-2",
+          "note": "A Space: 5 seconds with sound"
+        }
+      ],
+      "videoFromImage": [
+        { "id": "MiniMaxAI/MiniMax-H3", "label": "MiniMax H3", "note": "With sound" },
+        { "id": "Lightricks/LTX-2.3", "label": "LTX 2.3", "note": "With sound" },
+        { "id": "Wan-AI/Wan2.2-I2V-A14B", "label": "Wan 2.2" },
+        { "id": "Lightricks/LTX-2.5", "label": "LTX 2.5", "soon": true },
+        {
+          "id": "spaces/multimodalart/minimax-h3-reference",
+          "label": "MiniMax H3 with references",
+          "note": "A Space: up to nine images, a sound and a video"
+        },
+        {
+          "id": "spaces/hugging-apps/magi-2-zerogpu",
+          "label": "MAGI-2",
+          "note": "A Space: 5 seconds with sound"
+        }
+      ],
+      "music": [
+        { "id": "stabilityai/stable-audio-3-medium", "label": "Stable Audio 3 Medium" },
+        { "id": "ACE-Music/ACE-Step-v1-3.5B", "label": "ACE-Step", "note": "Songs with lyrics" },
+        {
+          "id": "stabilityai/stable-audio-3-small-sfx",
+          "label": "Stable Audio 3 Small SFX",
+          "note": "Sound effects"
+        },
+        { "id": "MiniMaxAI/MiniMax-Music3", "label": "MiniMax Music 3", "soon": true }
+      ]
+    },
+    "openrouter": {
+      "chat": [
+        { "id": "anthropic/claude-opus-5.6", "label": "Claude Opus 5.6" },
+        { "id": "openai/gpt-6.3-astra", "label": "GPT-6.3 Astra" },
+        { "id": "google/gemini-4-neon", "label": "Gemini 4 Neon" },
+        { "id": "anthropic/claude-sonnet-5.6", "label": "Claude Sonnet 5.6", "note": "Faster" }
+      ],
+      "transcription": [
+        { "id": "openai/whisper-large-v3", "label": "Whisper large v3", "note": "Times every word" },
+        { "id": "openai/whisper-large-v3-turbo", "label": "Whisper large v3 turbo", "note": "Faster" }
+      ],
+      "speech": [
+        { "id": "elevenlabs/eleven-v4", "label": "ElevenLabs v4" },
+        { "id": "google/gemini-3.8-flash-tts", "label": "Gemini 3.8 Flash TTS" }
+      ],
+      "image": [
+        {
+          "id": "openai/gpt-image-2.6-sunburst",
+          "label": "GPT Image 2.6 Sunburst",
+          "fields": { "references": { "kind": "image", "list": true, "most": 16 } }
+        },
+        {
+          "id": "google/gemini-nano-banana-3",
+          "label": "Nano Banana 3",
+          "fields": { "references": { "kind": "image", "list": true, "most": 14 } }
+        },
+        {
+          "id": "black-forest-labs/flux-3-1-image",
+          "label": "FLUX 3.1 Image",
+          "fields": { "references": { "kind": "image", "list": true, "most": 10 } }
+        },
+        {
+          "id": "black-forest-labs/flux-3-image-klein",
+          "label": "FLUX 3 Image Klein",
+          "note": "Cheaper",
+          "fields": { "references": { "kind": "image", "list": true, "most": 10 } }
+        }
+      ],
+      "imageEdit": [
+        {
+          "id": "google/gemini-nano-banana-3",
+          "label": "Nano Banana 3",
+          "fields": { "references": { "kind": "image", "list": true, "most": 13 } }
+        },
+        {
+          "id": "openai/gpt-image-2.6-sunburst",
+          "label": "GPT Image 2.6 Sunburst",
+          "fields": { "references": { "kind": "image", "list": true, "most": 15 } }
+        },
+        {
+          "id": "black-forest-labs/flux-3-1-image",
+          "label": "FLUX 3.1 Image",
+          "fields": { "references": { "kind": "image", "list": true, "most": 9 } }
+        },
+        {
+          "id": "black-forest-labs/flux-3-image-klein",
+          "label": "FLUX 3 Image Klein",
+          "note": "Cheaper",
+          "fields": { "references": { "kind": "image", "list": true, "most": 9 } }
+        }
+      ],
+      "video": [
+        { "id": "bytedance/seedance-2.6", "label": "Seedance 2.6" },
+        { "id": "minimax/hailuo-3", "label": "MiniMax H3" },
+        { "id": "google/gemini-omni-1.2-flash", "label": "Gemini Omni 1.2 Flash" },
+        { "id": "black-forest-labs/flux-3-1-video", "label": "FLUX 3.1 Video" }
+      ],
+      "videoFromImage": [
+        { "id": "bytedance/seedance-2.6", "label": "Seedance 2.6" },
+        { "id": "minimax/hailuo-3", "label": "MiniMax H3" },
+        { "id": "google/gemini-omni-1.2-flash", "label": "Gemini Omni 1.2 Flash" },
+        { "id": "black-forest-labs/flux-3-1-video", "label": "FLUX 3.1 Video" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+.card.text > button:first-child {
+  aspect-ratio: 3/2;
+  background: #2e2e2e;
+  color: #fff;
+}
+.card.text > button:first-child {
+  background: var(--raised);
+  color: var(--text);
+}

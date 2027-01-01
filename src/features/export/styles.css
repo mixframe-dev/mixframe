@@ -1,0 +1,67 @@
+/* Exports that run while you work, and one video per row */
+.exports {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 290px;
+}
+.export {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 6px 10px 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.export .what {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.export strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.export small {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.export.failed small {
+  color: var(--danger);
+}
+.export .progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 0;
+  background: var(--raised);
+}
+.export .progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s linear;
+}
+.exports > .note {
+  padding: 0 4px;
+  text-align: right;
+}
+.phone .exports {
+  right: 8px;
+  bottom: auto;
+  top: 58px;
+  left: 8px;
+  width: auto;
+}

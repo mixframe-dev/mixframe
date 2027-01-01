@@ -1,0 +1,15 @@
+dist
+demo-dist
+test/browser/dist
+artifacts
+node_modules
+package-lock.json
+*.generated.ts
+**/vendor
+app/src-tauri
+test/reference/out
+test/fixtures
+src/ai/registry/models.json
+*.md
+docs/.vitepress/cache
+docs/.vitepress/dist

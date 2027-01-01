@@ -1,0 +1,105 @@
+/* sequences */
+.sequences {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  flex: none;
+  padding: 4px 8px 0;
+}
+.tabrow {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.seq {
+  display: flex;
+  align-items: center;
+  flex: none;
+  max-width: 210px;
+  height: 28px;
+  border-radius: 7px;
+  color: var(--muted);
+}
+.seq:hover {
+  background: var(--hover);
+}
+.seq.on {
+  background: var(--raised);
+  color: var(--text);
+}
+.sequences button {
+  height: 28px;
+  padding: 0 4px 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.seq > [role='tab'] {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.seq :is(.more, .shut) {
+  flex: none;
+  padding: 0 7px 0 3px;
+  color: var(--faint);
+}
+.seq .shut {
+  opacity: 0;
+}
+.seq:is(:hover, :focus-within) .shut {
+  opacity: 1;
+}
+.seq .icon {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+.seq input {
+  width: 130px;
+  height: 24px;
+  margin: 0 2px;
+}
+.sequences :is(.every, .new) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
+  color: var(--muted);
+}
+.sequences :is(.every, .new):hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.sequences :is(.every, .new) .icon {
+  width: 16px;
+  height: 16px;
+}
+.phone .sequences .shut {
+  opacity: 1;
+}
+.sequences {
+  height: 42px;
+  padding: 8px 12px 0;
+}
+.seq {
+  height: 28px;
+  border-radius: var(--pill);
+}
+.seq.on {
+  background: var(--raised);
+}
+.seq button {
+  border-radius: var(--pill);
+}
+.stacked .timeline .sequences,
+.stacked .timeline:not(:has(.sequences)) .controls {
+  padding-right: 42px;
+}

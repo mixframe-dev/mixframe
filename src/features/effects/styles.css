@@ -1,0 +1,250 @@
+.controls-pane {
+  --side: 58%;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  outline: none;
+  font-size: 12px;
+}
+.controls-pane > .note {
+  margin: auto;
+  padding: 20px;
+  color: var(--faint);
+  text-align: center;
+}
+.fx-row {
+  display: flex;
+  height: 27px;
+  flex: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.fx-side {
+  display: flex;
+  align-items: center;
+  width: var(--side);
+  min-width: 0;
+  flex: none;
+  padding: 0 4px 0 6px;
+  border-right: 1px solid var(--line);
+}
+.fx-lane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0 9px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+.fx-top {
+  height: 26px;
+}
+.fx-top b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-top .deck {
+  height: 26px;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.fx-foot {
+  height: 26px;
+  align-items: center;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.fx-foot .fx-side {
+  height: 100%;
+}
+.fx-foot .fx-lane {
+  overflow: visible;
+  display: flex;
+}
+.fx-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+}
+.fx-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--side) + 9px);
+  right: 9px;
+  z-index: 3;
+  min-height: 100%;
+  pointer-events: none;
+}
+.fx-line i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: var(--accent);
+}
+.fx-group {
+  background: var(--raised);
+}
+.fx-group.off b {
+  color: var(--faint);
+}
+.fx-group .button {
+  width: 24px;
+  height: 24px;
+}
+.fx-group .button .icon {
+  width: 14px;
+  height: 14px;
+}
+.fx-group .button:not([data-id='on']) {
+  opacity: 0;
+}
+.fx-group:hover .button {
+  opacity: 1;
+}
+.fx-side .twist {
+  width: 16px;
+}
+.watch {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+}
+.watch.on {
+  color: var(--accent);
+}
+.watch .icon {
+  width: 14px;
+  height: 14px;
+}
+.fx-name {
+  flex: 1 1 60px;
+  min-width: 40px;
+  overflow: hidden;
+  margin-left: 4px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-value {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  justify-content: flex-end;
+}
+.fx-value .number {
+  width: 58px;
+  height: 21px;
+}
+.fx-value .number input {
+  height: 21px;
+  padding: 0 4px;
+  font-size: 12px;
+}
+.fx-value select {
+  width: 104px;
+  height: 22px;
+}
+.fx-value .swatch {
+  width: 38px;
+  height: 18px;
+}
+.fx-keys {
+  display: flex;
+  width: 50px;
+  flex: none;
+  justify-content: center;
+}
+.fx-keys button,
+.fx-reset {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.fx-keys button:disabled {
+  opacity: 0.25;
+}
+.fx-keys .on {
+  color: var(--accent);
+}
+.fx-keys .icon,
+.fx-reset .icon {
+  width: 13px;
+  height: 13px;
+}
+.fx-reset {
+  flex: none;
+  opacity: 0;
+}
+.fx-row:hover .fx-reset {
+  opacity: 1;
+}
+.fx-key {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px;
+  padding: 0;
+  border: 1px solid #0008;
+  border-radius: 2px;
+  background: var(--muted);
+  transform: rotate(45deg);
+  cursor: ew-resize;
+  touch-action: none;
+}
+.fx-key.eased {
+  border-radius: 50%;
+}
+.fx-key.hold {
+  transform: none;
+  border-radius: 1px;
+}
+.fx-key.on {
+  background: var(--accent);
+}
+.fx-key::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.speck {
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+.sweep {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.fx-graph {
+  height: 134px;
+}
+.fx-graph .fx-lane {
+  margin: 0 9px;
+}

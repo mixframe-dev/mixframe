@@ -1,0 +1,90 @@
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.brand-panel h3 {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.brand-panel .note {
+  margin: 0;
+}
+.brand-colors {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.brand-color,
+.brand-add {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+.brand-color > button:first-child,
+.brand-add {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.brand-add {
+  background: var(--raised);
+}
+.brand-panel input[type='color'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.brand-color :is(label, .drop) {
+  position: absolute;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  opacity: 0;
+}
+.brand-color label {
+  left: -4px;
+}
+.brand-color .drop {
+  right: -4px;
+}
+.brand-color:is(:hover, :focus-within) :is(label, .drop) {
+  opacity: 1;
+}
+.brand-color .icon {
+  width: 11px;
+  height: 11px;
+}
+.brand-face {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-face select {
+  width: 170px;
+}
+.brand-logo {
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--raised);
+}
+.brand-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 80px;
+  margin: auto;
+}

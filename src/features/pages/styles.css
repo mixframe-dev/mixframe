@@ -1,0 +1,64 @@
+.pages-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.page-list {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  margin-right: 6px;
+  padding: 4px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.page-item {
+  flex: none;
+}
+.page-item button {
+  position: relative;
+  display: block;
+  height: 54px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 5px;
+  background: var(--raised);
+}
+.page-item button[aria-current='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.page-item img {
+  width: 100%;
+  height: 100%;
+}
+.page-item i {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  min-width: 14px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: #000a;
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  line-height: 14px;
+  text-align: center;
+}
+.page-item.sortable:is(.land-above, .land-below)::after {
+  top: 0;
+  right: auto;
+  bottom: 0;
+  left: -5px;
+  width: 2px;
+  height: auto;
+}
+.page-item.sortable.land-below::after {
+  right: -5px;
+  left: auto;
+}

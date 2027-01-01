@@ -1,0 +1,354 @@
+.crop-tool {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  outline: 0;
+}
+.crop-shade {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.crop-frame {
+  position: absolute;
+}
+.crop-shade .crop-frame {
+  box-shadow: 0 0 0 100vmax #000a;
+}
+.crop-frame.grid {
+  outline: 1px solid #fff;
+  background:
+    linear-gradient(90deg, transparent calc(33.33% - 0.5px), #fff6 0 calc(33.33% + 0.5px), transparent 0),
+    linear-gradient(90deg, transparent calc(66.66% - 0.5px), #fff6 0 calc(66.66% + 0.5px), transparent 0),
+    linear-gradient(transparent calc(33.33% - 0.5px), #fff6 0 calc(33.33% + 0.5px), transparent 0),
+    linear-gradient(transparent calc(66.66% - 0.5px), #fff6 0 calc(66.66% + 0.5px), transparent 0);
+  cursor: move;
+  touch-action: none;
+}
+.crop-handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px #0006;
+  touch-action: none;
+}
+.crop-handle:is([data-handle='-1,-1'], [data-handle='1,1']) {
+  cursor: nwse-resize;
+}
+.crop-handle:is([data-handle='1,-1'], [data-handle='-1,1']) {
+  cursor: nesw-resize;
+}
+.crop-handle:is([data-handle='0,-1'], [data-handle='0,1']) {
+  cursor: ns-resize;
+}
+.crop-handle:is([data-handle='1,0'], [data-handle='-1,0']) {
+  cursor: ew-resize;
+}
+.crop-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  z-index: 11;
+  width: max-content;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 16px);
+  padding: 6px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+.crop-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 4px;
+}
+.crop-row .button {
+  height: 28px;
+  padding: 0 10px;
+}
+.crop-row .button.bare {
+  padding: 0 6px;
+}
+.crop-row .button.active {
+  color: var(--text);
+  background: var(--hover);
+}
+.crop-row .lean {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+}
+.crop-row .lean input {
+  width: 130px;
+}
+.crop-row .lean output {
+  width: 36px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.crop-size {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+}
+.crop-size input {
+  width: 54px;
+  height: 28px;
+  text-align: center;
+}
+.stage-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 8px;
+}
+.stage-bar .spacer {
+  flex: 1;
+}
+.stage-bar .zoom-pick {
+  width: 92px;
+}
+.stage-bar .toolstrip {
+  display: flex;
+  margin: 0;
+}
+.stage-bar .toolstrip button {
+  width: 32px;
+  height: 30px;
+}
+.stage-bar .picture-size {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.picture-window {
+  width: 560px;
+}
+.picture-window fieldset {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+.picture-window legend {
+  padding: 0;
+  color: var(--muted);
+}
+.picture-window .shapes {
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  margin-top: 8px;
+}
+.stage.see-through {
+  background: repeating-conic-gradient(#8f8f8f 0 25%, #b5b5b5 0 50%) 0 0 / 16px 16px;
+}
+/* On a page of any color. */
+.stage .empty.still {
+  mix-blend-mode: difference;
+}
+/* Room for the bar, so that it never lies on the picture. */
+.canvas:has(> .crop-bar) .viewport {
+  margin-bottom: 92px;
+}
+.phone .canvas:has(> .crop-bar) .viewport {
+  margin-bottom: 170px;
+}
+
+/* the simple editor's bar and its trays */
+.simple-bar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.simple-bar .tray {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(640px, 100%);
+  max-height: 260px;
+  padding: 12px 14px;
+  overflow: hidden auto;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--edge);
+}
+.simple-bar .acts {
+  display: flex;
+  gap: 2px;
+  max-width: 100%;
+  padding: 5px;
+  overflow: auto hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--edge);
+}
+.simple-bar .acts > .button {
+  flex: none;
+}
+.simple-bar .acts > .button:not(.accent) {
+  flex-direction: column;
+  gap: 4px;
+  min-width: 64px;
+  height: 50px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+.simple-bar .acts > .accent {
+  align-self: center;
+  margin: 0 6px;
+}
+.knobs,
+.looks {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  overflow: auto hidden;
+  scrollbar-width: thin;
+}
+.knobs button {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--raised);
+  color: var(--muted);
+}
+.knobs button[aria-checked='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+.looks button {
+  flex: 0 0 76px;
+  padding: 0 0 4px;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.looks .thumb {
+  position: relative;
+  display: block;
+  height: 60px;
+  margin: 2px 2px 6px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.looks .scene {
+  background-position: center;
+  background-size: cover;
+}
+.looks button[aria-pressed='true'] {
+  color: var(--text);
+}
+.looks button[aria-pressed='true'] .thumb {
+  outline: 2px solid var(--accent);
+}
+
+/* the tools beside the picture */
+.body > .toolstrip {
+  grid-template-columns: 34px;
+  align-self: flex-start;
+  margin: 0;
+  padding: 6px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--edge);
+}
+
+/* above the picture, while something is selected */
+.selection-bar {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  height: 44px;
+}
+.selection-bar > div {
+  max-width: 100%;
+  padding: 0 6px;
+  overflow: auto hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--edge);
+  scrollbar-width: none;
+}
+.selection-bar .built {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+.selection-bar .field {
+  flex: none;
+}
+.selection-bar .field > label,
+.selection-bar .field > .button,
+.selection-bar .color > input[type='text'],
+.selection-bar .color > .number,
+.selection-bar .field .control > input[type='range'] {
+  display: none;
+}
+.selection-bar .number {
+  width: 62px;
+}
+.selection-bar select {
+  width: 128px;
+}
+.selection-bar hr {
+  align-self: center;
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+}
+/* in a panel there is room to see them all */
+.panel .looks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: visible;
+}
+.panel .looks button {
+  flex: none;
+  min-width: 0;
+}
+.look-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.simple-bar .gap {
+  flex: none;
+  width: 1px;
+  margin: 8px 6px;
+  background: var(--line);
+}
+.simple-bar .acts .built {
+  display: flex;
+  align-items: center;
+}
+/* cards show the open picture */
+:host([data-picture]) .library .scene,
+[data-picture] .library .scene {
+  background: var(--picture) center / cover;
+}
+
+[data-product='image'] :is(.stage, .stage > canvas) {
+  border-radius: 0;
+}

@@ -1,0 +1,22 @@
+{
+  "name": "editor-app",
+  "version": "0.37.0",
+  "private": true,
+  "license": "FSL-1.1-MIT",
+  "description": "The editor as an app for Mac, Windows, Linux, iPad and iPhone. Projects and media are files on the disk.",
+  "type": "module",
+  "scripts": {
+    "page": "node ../node_modules/vite/bin/vite.js build --config vite.config.ts",
+    "dev:page": "node ../node_modules/vite/bin/vite.js --config vite.config.ts",
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "cd src-tauri && cargo test && cd .. && node --test test/app.test.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

@@ -1,0 +1,106 @@
+# Publishes the website on GitHub Pages: landing page, guides, editor and the apps to download.
+# Off until the repository variable DOCS_SITE is `true`. DOCS_APPS names the apps. See docs/hosting.md.
+name: Site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: site
+  cancel-in-progress: true
+jobs:
+  plan:
+    if: vars.DOCS_SITE == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.apps.outputs.list }}
+    steps:
+      - id: apps
+        env:
+          APPS: ${{ vars.DOCS_APPS }}
+        run: |
+          node -e '
+            const on = { macos: "macos-latest", windows: "windows-latest", linux: "ubuntu-24.04" };
+            const names = [...new Set((process.env.APPS ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean))];
+            const wrong = names.filter((n) => !on[n]);
+            if (wrong.length) { console.error(`DOCS_APPS: this workflow makes macos, windows and linux, not ${wrong}`); process.exit(1); }
+            console.log("list=" + JSON.stringify(names.map((name) => ({ name, os: on[name] }))));
+          ' > list && cat list >> "$GITHUB_OUTPUT"
+  apps:
+    needs: plan
+    if: needs.plan.outputs.apps != '[]'
+    strategy:
+      matrix:
+        app: ${{ fromJson(needs.plan.outputs.apps) }}
+    runs-on: ${{ matrix.app.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: '**/package-lock.json' }
+      - if: matrix.app.name == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y build-essential pkg-config libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev libssl-dev file
+      - run: rustup toolchain install stable --profile minimal
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: app/src-tauri }
+      # A certificate that is set but empty would be used, so it is only there when it is real.
+      - if: matrix.app.name == 'macos'
+        env:
+          CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          S_APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          S_APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          S_APPLE_ID: ${{ secrets.APPLE_ID }}
+          S_APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          S_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$CERTIFICATE" ]; then
+            { echo "APPLE_CERTIFICATE<<END"; echo "$CERTIFICATE"; echo END; } >> "$GITHUB_ENV"
+            for name in APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do echo "$name=$(printenv "S_$name")" >> "$GITHUB_ENV"; done
+          fi
+      - run: npm run make:app:${{ matrix.app.name }} -- --yes
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-app-${{ matrix.app.name }}
+          path: |
+            artifacts/app/${{ matrix.app.name }}/*.dmg
+            artifacts/app/${{ matrix.app.name }}/*.exe
+            artifacts/app/${{ matrix.app.name }}/*.deb
+            artifacts/app/${{ matrix.app.name }}/*.AppImage
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: [plan, apps]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.apps.result == 'success' || needs.apps.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/download-artifact@v8
+        if: needs.apps.result == 'success'
+        with: { pattern: site-app-*, path: ready, merge-multiple: true }
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      # Not every machine has the browser that takes the pictures.
+      - if: vars.DOCS_SHOTS == 'true'
+        run: npx playwright install --with-deps chromium
+      - run: npm run build:demo
+        env:
+          DOCS_SITE: 'true'
+          DOCS_SHOTS: ${{ vars.DOCS_SHOTS }}
+          DOCS_BASE: ${{ steps.pages.outputs.base_path }}
+          DOCS_APPS: ${{ vars.DOCS_APPS }}
+          DOCS_APPS_FROM: ready
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: demo-dist }
+      - id: deploy
+        uses: actions/deploy-pages@v5

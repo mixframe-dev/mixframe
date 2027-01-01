@@ -1,0 +1,205 @@
+.jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+.jobs header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+}
+.jobs h3 {
+  color: var(--muted);
+  font-weight: 500;
+}
+/* Cloud services */
+.connections {
+  width: 460px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 48px);
+  overflow: auto;
+}
+.connections form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.connections label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.connections form input {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  user-select: text;
+}
+.connections footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.connections .spacer {
+  flex: 1;
+}
+.connections a {
+  color: var(--accent);
+}
+.connections .wrong {
+  color: var(--danger);
+  font-size: 13px;
+}
+.connect-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.connect-card strong {
+  font-size: 15px;
+}
+.connect-card p {
+  margin: 0 0 4px;
+  color: var(--muted);
+}
+.connect-card small {
+  margin-top: 6px;
+  color: var(--faint);
+  font-size: 12px;
+}
+.connect-card .service {
+  padding: 11px 14px;
+  margin-top: 4px;
+}
+.connect-card .flip {
+  width: 16px;
+  height: 16px;
+  transform: scaleX(-1);
+  color: var(--faint);
+}
+:is(.connections, .connect-card) .service {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--raised);
+  color: var(--text);
+  text-align: left;
+}
+:is(.connections, .connect-card) .service:hover {
+  background: var(--hover);
+}
+:is(.connections, .connect-card) .service > span:first-child,
+.purpose > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+:is(.connections, .connect-card) .service b {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.connections .service small,
+.purpose small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+:is(.connections, .connect-card) .service em {
+  color: #35c481;
+  font-size: 12px;
+  font-style: normal;
+}
+.purposes {
+  display: flex;
+  flex-direction: column;
+}
+.purpose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.purpose b {
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.purpose > .button {
+  flex: none;
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.purpose > .button.none {
+  color: var(--faint);
+}
+.purpose .about-model {
+  flex-basis: 100%;
+  margin: -4px 0 0;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.find-model {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.connections .services h3 {
+  margin: 18px 0 0;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.connections .run-by span {
+  white-space: nowrap;
+}
+.connections .run-by select {
+  flex: 0 1 200px;
+}
+.connections .run-by {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.phone .connections {
+  width: auto;
+}
+.connections .flip {
+  width: 16px;
+  height: 16px;
+  transform: scaleX(-1);
+  color: var(--faint);
+}
+.connections > header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.connections > header h2 {
+  flex: 1;
+  margin: 0;
+}
+.purpose:last-child {
+  border: 0;
+}

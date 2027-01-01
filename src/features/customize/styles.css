@@ -1,0 +1,28 @@
+/* features */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.features .note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+}
+.features fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.features legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 0;
+  font-weight: 600;
+}
+.features .button.plain {
+  height: 26px;
+}

@@ -1,0 +1,46 @@
+.design-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.design-shelf .columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 10px;
+}
+.design-shelf .columns > div {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.design-shelf .columns button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+}
+.design-shelf .columns button:hover {
+  outline: 2px solid var(--accent);
+}
+.design-card {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.design-card > * {
+  position: absolute;
+}
+.design-card .words {
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+.design-card .photo {
+  background: linear-gradient(135deg, #9aa7c7, #d9c5b4);
+}
+:host([data-picture]) .design-card .photo {
+  background: var(--picture) center / cover;
+}

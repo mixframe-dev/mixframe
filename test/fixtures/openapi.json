@@ -1,0 +1,393 @@
+{
+ "minimax/h3/image-to-video": {
+  "openapi": "3.0.4",
+  "components": {
+   "schemas": {
+    "ImageSize": {
+     "type": "object",
+     "properties": {
+      "width": {
+       "type": "integer"
+      },
+      "height": {
+       "type": "integer"
+      }
+     }
+    },
+    "Minimax_h3ImageToVideoInput": {
+     "type": "object",
+     "properties": {
+      "prompt": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 50000
+      },
+      "image_url": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "end_image_url": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "prompt_expansion_mode": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": "balanced",
+       "examples": [
+        "disabled",
+        "fast",
+        "balanced",
+        "quality"
+       ]
+      },
+      "duration": {
+       "type": "integer",
+       "minimum": 5,
+       "maximum": 15,
+       "default": 5
+      },
+      "resolution": {
+       "type": "string",
+       "enum": [
+        "480P",
+        "768P",
+        "2K",
+        "4K"
+       ],
+       "default": "2K"
+      },
+      "sync_mode": {
+       "type": "boolean",
+       "default": false
+      },
+      "enable_safety_checker": {
+       "type": "boolean",
+       "default": true
+      },
+      "target_audio_url": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "seed": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "prompt"
+     ],
+     "x-fal-order-properties": [
+      "prompt",
+      "duration",
+      "resolution",
+      "seed",
+      "enable_safety_checker",
+      "sync_mode",
+      "prompt_expansion_mode",
+      "target_audio_url",
+      "image_url",
+      "end_image_url"
+     ]
+    }
+   }
+  },
+  "paths": {
+   "/x": {
+    "post": {
+     "requestBody": {
+      "required": true,
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Minimax_h3ImageToVideoInput"
+        }
+       }
+      }
+     }
+    }
+   },
+   "/x/requests/{request_id}": {
+    "get": {}
+   }
+  }
+ },
+ "blackforestlabs/flux-3/klein/edit-image": {
+  "openapi": "3.0.4",
+  "components": {
+   "schemas": {
+    "ImageSize": {
+     "type": "object",
+     "properties": {
+      "width": {
+       "type": "integer"
+      },
+      "height": {
+       "type": "integer"
+      }
+     }
+    },
+    "Flux3KleinEditInput": {
+     "type": "object",
+     "properties": {
+      "prompt": {
+       "type": "string"
+      },
+      "image_urls": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "The pictures to edit or to compose from.",
+       "minItems": 1,
+       "maxItems": 10
+      },
+      "image_size": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/ImageSize"
+        },
+        {
+         "enum": [
+          "square_hd",
+          "square",
+          "portrait_4_3",
+          "portrait_16_9",
+          "landscape_4_3",
+          "landscape_16_9"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "seed": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "num_images": {
+       "type": "integer",
+       "default": 1,
+       "minimum": 1,
+       "maximum": 4
+      },
+      "bounding_boxes": {
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "enable_prompt_expansion": {
+       "type": "boolean",
+       "default": true
+      },
+      "output_format": {
+       "type": "string",
+       "enum": [
+        "jpeg",
+        "png",
+        "webp"
+       ],
+       "default": "png"
+      }
+     },
+     "required": [
+      "prompt",
+      "image_urls"
+     ],
+     "x-fal-order-properties": [
+      "prompt",
+      "image_urls",
+      "image_size",
+      "seed",
+      "num_images",
+      "bounding_boxes",
+      "enable_prompt_expansion",
+      "output_format"
+     ]
+    }
+   }
+  },
+  "paths": {
+   "/x": {
+    "post": {
+     "requestBody": {
+      "required": true,
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Flux3KleinEditInput"
+        }
+       }
+      }
+     }
+    }
+   },
+   "/x/requests/{request_id}": {
+    "get": {}
+   }
+  }
+ },
+ "fal-ai/flux-2/edit": {
+  "openapi": "3.0.4",
+  "components": {
+   "schemas": {
+    "ImageSize": {
+     "type": "object",
+     "properties": {
+      "width": {
+       "type": "integer"
+      },
+      "height": {
+       "type": "integer"
+      }
+     }
+    },
+    "Flux2DevEditInput": {
+     "type": "object",
+     "properties": {
+      "prompt": {
+       "type": "string"
+      },
+      "image_urls": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "The pictures to edit. Max 4 images, the rest is ignored."
+      },
+      "guidance_scale": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 20,
+       "default": 2.5
+      },
+      "num_inference_steps": {
+       "type": "integer",
+       "minimum": 4,
+       "maximum": 50,
+       "default": 28
+      },
+      "image_size": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/ImageSize"
+        },
+        {
+         "enum": [
+          "square_hd",
+          "square",
+          "portrait_4_3",
+          "portrait_16_9",
+          "landscape_4_3",
+          "landscape_16_9"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "seed": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "acceleration": {
+       "type": "string",
+       "enum": [
+        "none",
+        "regular",
+        "high"
+       ],
+       "default": "regular"
+      }
+     },
+     "required": [
+      "prompt",
+      "image_urls"
+     ],
+     "x-fal-order-properties": [
+      "prompt",
+      "image_urls",
+      "guidance_scale",
+      "num_inference_steps",
+      "image_size",
+      "seed",
+      "acceleration"
+     ]
+    }
+   }
+  },
+  "paths": {
+   "/x": {
+    "post": {
+     "requestBody": {
+      "required": true,
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Flux2DevEditInput"
+        }
+       }
+      }
+     }
+    }
+   },
+   "/x/requests/{request_id}": {
+    "get": {}
+   }
+  }
+ }
+}

@@ -1,0 +1,260 @@
+.layers {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  max-height: 60%;
+  border-top: 1px solid var(--line);
+}
+.layers-grip {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  height: 8px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.layers > .fold {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+}
+.layers > .fold .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--muted);
+}
+.layers.folded > .fold .icon,
+.layer .twist[aria-expanded='false'] .icon {
+  transform: rotate(-90deg);
+}
+.layers > .fold small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.layer-list {
+  flex: 1;
+  min-height: 0;
+  padding: 0 8px 8px;
+  overflow-y: auto;
+}
+.layer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 4px 0 calc(8px + var(--depth) * 18px);
+  border-radius: calc(var(--radius) * 0.5);
+  user-select: none;
+}
+:is(.layer, .layer-part):hover {
+  background: var(--raised);
+}
+.layer[aria-selected='true'] {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.layer::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  left: 4px;
+  height: 2px;
+  border-radius: 1px;
+  pointer-events: none;
+}
+.layer.above::after {
+  top: -1px;
+  background: var(--accent);
+}
+.layer.below::after {
+  bottom: -1px;
+  background: var(--accent);
+}
+.layer-thumb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--raised);
+}
+.layer-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.layer-thumb .icon {
+  width: 14px;
+  height: 14px;
+}
+.layer-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(.layer, .layer-part).hidden :is(.layer-thumb, .layer-name) {
+  opacity: 0.45;
+}
+.layer input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+}
+:is(.layer, .layer-part) .button.bare {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+}
+:is(.layer, .layer-part) .button .icon {
+  width: 14px;
+  height: 14px;
+}
+.layer .twist {
+  width: 16px;
+  margin: 0 -4px 0 -6px;
+}
+@media (hover: hover) {
+  :is(.layer, .layer-part):not(:hover, :focus-within) .button:not(.on, .twist) {
+    opacity: 0;
+  }
+}
+
+.layers.column {
+  max-height: none;
+  border-top: 0;
+}
+.layer-mix {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 10px;
+}
+.layer-mix select {
+  flex: 0 1 104px;
+  min-width: 0;
+}
+.layer-mix input {
+  --track: color-mix(in srgb, var(--hover) 70%, #808088);
+  flex: 1;
+  width: 0;
+  min-width: 0;
+}
+.layer-mix small {
+  flex: 0 0 32px;
+  color: var(--muted);
+  text-align: right;
+}
+.layer.into {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.layer-part {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 4px 0 calc(12px + var(--depth) * 18px);
+  border-radius: calc(var(--radius) * 0.5);
+  color: var(--muted);
+  font-size: 12px;
+}
+.part-name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.part-name .icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.layer-acts {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 2px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--line);
+}
+.layer-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 8px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  padding: 6px;
+  border-radius: calc(var(--radius) * 0.8);
+  background: var(--raised);
+  box-shadow: var(--shadow);
+}
+.layer-menu b {
+  padding: 8px 8px 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.layer-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+.layer-menu button:hover {
+  background: var(--hover);
+}
+.layer-menu .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* an effect's settings, under its name */
+.layer-effect {
+  margin: 2px 0 8px 26px;
+  padding: 6px 10px;
+  border-radius: calc(var(--radius) * 0.6);
+  background: var(--raised);
+}
+.layer-effect .built {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.layer .layer-linked {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}

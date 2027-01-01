@@ -1,0 +1,44 @@
+.source .screen {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  border-radius: 2px;
+  background: #000;
+}
+.source .screen .icon {
+  width: 48px;
+  height: 48px;
+  color: var(--faint);
+}
+.source .screen {
+  cursor: grab;
+  touch-action: none;
+}
+.source .screen.zoomed {
+  display: block;
+  overflow: auto;
+  cursor: default;
+}
+.source .screen.zoomed video {
+  display: block;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+}
+.framed {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.framed.ruled {
+  padding: 18px 0 0 18px;
+  background: #000;
+}
+.framed > .screen {
+  flex: 1;
+  min-width: 0;
+}

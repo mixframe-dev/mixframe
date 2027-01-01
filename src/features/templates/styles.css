@@ -1,0 +1,146 @@
+/* Filling in a template */
+.fill-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fill-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.fill-field > label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.fill-field :is(textarea, input[type='number'], select):where(:not(:hover, :focus)) {
+  background: var(--raised);
+}
+.fill-field :is(textarea, input[type='number'], select) {
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  user-select: text;
+}
+.fill-field :is(textarea, select):focus {
+  border-color: transparent;
+}
+.fill-field textarea {
+  field-sizing: content;
+  max-height: 160px;
+  resize: none;
+  line-height: 1.35;
+}
+.fill-color {
+  display: block;
+  height: 34px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.fill-color input {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.fill-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104px;
+  overflow: hidden;
+  border: 1px dashed var(--faint);
+  border-radius: 10px;
+  background: var(--raised);
+}
+.fill-media :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fill-media span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #000a;
+  color: #fff;
+  font-weight: 500;
+}
+.fill-media span span {
+  padding: 0;
+  background: none;
+}
+.fill-media:hover span {
+  background: #000d;
+}
+.batch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.batch .pair {
+  display: flex;
+  gap: 6px;
+}
+.batch > textarea {
+  padding: 8px 10px;
+  border: 1px dashed var(--faint);
+  border-radius: 8px;
+  background: none;
+  resize: none;
+}
+.batch .error {
+  color: var(--danger);
+}
+.batch .mic {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.batch select {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+}
+.batch-rows {
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.batch-rows button {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+  white-space: nowrap;
+}
+.batch-rows button:hover {
+  background: var(--raised);
+}
+.batch-rows small {
+  min-width: 18px;
+  color: var(--faint);
+  text-align: right;
+}

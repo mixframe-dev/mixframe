@@ -1,0 +1,216 @@
+{
+  "name": "@mixframe/sdk",
+  "version": "0.37.0",
+  "description": "An embeddable video and motion graphics editor for the web: timeline, keyframes, effects, any AI model you connect, plugins, export and an API for everything.",
+  "keywords": [
+    "video editor",
+    "nle",
+    "motion graphics",
+    "timeline",
+    "keyframes",
+    "web component",
+    "vue",
+    "sdk"
+  ],
+  "license": "FSL-1.1-MIT",
+  "author": "Mixframe (https://mixframe.dev)",
+  "homepage": "https://github.com/mixframe/mixframe#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mixframe/mixframe.git"
+  },
+  "bugs": "https://github.com/mixframe/mixframe/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/suite.js",
+    "./dist/mixframe.standalone.js"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./video": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./image": {
+      "types": "./dist/types/image.entry.d.ts",
+      "default": "./dist/image.js"
+    },
+    "./suite": {
+      "types": "./dist/types/suite.entry.d.ts",
+      "default": "./dist/suite.js"
+    },
+    "./engine": {
+      "types": "./dist/types/engine.entry.d.ts",
+      "default": "./dist/engine.js"
+    },
+    "./agent": {
+      "types": "./dist/types/agent.entry.d.ts",
+      "default": "./dist/agent.js"
+    },
+    "./inference": {
+      "types": "./dist/types/inference.entry.d.ts",
+      "default": "./dist/inference.js"
+    },
+    "./element": {
+      "types": "./dist/types/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./vue": {
+      "types": "./dist/types/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
+    "./standalone": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/mixframe.standalone.js"
+    },
+    "./server": {
+      "types": "./dist/types/server.entry.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./testing": {
+      "types": "./dist/types/testing/index.d.ts",
+      "default": "./dist/testing.js"
+    },
+    "./package.json": "./package.json",
+    "./node": {
+      "types": "./dist/types/node/index.d.ts",
+      "default": "./dist/node.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "docs/*.md",
+    "!docs/index.md",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build:whisper": "node scripts/whisper.mjs",
+    "build": "node scripts/build.mjs",
+    "build:demo": "node scripts/site.mjs",
+    "make:shots": "node scripts/shots.mjs",
+    "dev:docs": "vitepress dev docs",
+    "make:app": "node scripts/app.mjs",
+    "make:app:macos": "node scripts/app.mjs macos",
+    "make:app:windows": "node scripts/app.mjs windows",
+    "make:app:linux": "node scripts/app.mjs linux",
+    "make:app:ios": "node scripts/app.mjs ios",
+    "dev:app": "node scripts/app.mjs dev",
+    "serve": "vite preview",
+    "serve:demo": "npx serve ./demo-dist",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:reference": "node test/reference/run.mjs",
+    "test:browser": "node test/browser/editor.test.mjs",
+    "test:webkit": "node test/browser/webkit.test.mjs",
+    "test:live": "node scripts/live.mjs",
+    "test:robot": "node test/browser/robot.test.mjs",
+    "test:render": "node test/browser/render.test.mjs",
+    "pack:tarball": "node scripts/pack.mjs",
+    "release": "node scripts/release.mjs",
+    "test:node": "node test/node/image.test.mjs && node test/node/same-as-chrome.test.mjs",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.129",
+    "@ai-sdk/google": "^4.0.150",
+    "@ai-sdk/openai": "^4.0.145",
+    "@ai-sdk/openai-compatible": "^3.0.112",
+    "@gradio/client": "^2.9.0",
+    "@huggingface/inference": "^4.14.3",
+    "@mediabunny/aac-encoder": "^1.66.8",
+    "@mediabunny/mp3-encoder": "^1.66.8",
+    "@miraiclip/core": "^0.13.0",
+    "@miraiclip/renderer": "^0.21.0",
+    "@openrouter/ai-sdk-provider": "^3.1.0",
+    "@vue/reactivity": "^3.5.48",
+    "ag-psd": "^34.4.5",
+    "ai": "^7.1.23",
+    "gifenc": "^1.0.3",
+    "lottie-web": "^5.13.0",
+    "mediabunny": "^1.66.8",
+    "path-bool": "^1.0.5",
+    "pixi.js": "^8.24.0",
+    "vue": "^3.5.48",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@huggingface/transformers": "^4.4.0",
+    "@mediabunny/server": "^1.66.8",
+    "@napi-rs/canvas": "^1.2.1",
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "gl": "10.0.0-rc.4",
+    "globals": "^17.15.1",
+    "linkedom": "^0.18.15",
+    "node-av": "^7.1.0",
+    "node-web-audio-api": "^2.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.2",
+    "vue-eslint-parser": "^10.5.1",
+    "vue-tsc": "^3.4.5"
+  },
+  "bin": {
+    "mixframe": "./dist/cli.js"
+  },
+  "peerDependencies": {
+    "@mediabunny/server": "^1.66.8",
+    "@napi-rs/canvas": "^1.2.1",
+    "gl": "10.0.0-rc.4",
+    "linkedom": "^0.18.15",
+    "node-av": "^7.1.0",
+    "node-web-audio-api": "^2.3.0",
+    "playwright-core": ">=1.50"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    },
+    "gl": {
+      "optional": true
+    },
+    "@napi-rs/canvas": {
+      "optional": true
+    },
+    "node-web-audio-api": {
+      "optional": true
+    },
+    "@mediabunny/server": {
+      "optional": true
+    },
+    "node-av": {
+      "optional": true
+    },
+    "linkedom": {
+      "optional": true
+    }
+  }
+}

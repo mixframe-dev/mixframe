@@ -1,0 +1,346 @@
+/* keyboard shortcuts */
+.dialog.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(640px, calc(100% - 32px));
+  max-width: none;
+  height: min(680px, calc(100% - 40px));
+  padding: 14px 18px;
+  outline: none;
+  text-align: left;
+}
+.keyboard header,
+.keyboard .bar,
+.keyboard footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin: 0;
+}
+.keyboard header h2 {
+  flex: 1;
+  margin: 0;
+}
+.keyboard .bar select {
+  flex: 0 1 200px;
+}
+.keyboard .bar input {
+  flex: 1;
+}
+.keyboard .found {
+  flex: 1;
+  justify-content: space-between;
+}
+.keyboard footer .note {
+  flex: 1;
+  margin: 0;
+}
+.keyboard .scroll {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -18px;
+  padding: 0 18px;
+  overflow: auto;
+  border-block: 1px solid var(--line);
+}
+.keyboard h3 {
+  margin: 14px 0 4px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.keyboard .line {
+  position: static;
+  height: auto;
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+}
+.keyboard .line > span:first-child {
+  flex: 1;
+}
+.chords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.chord {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--text);
+}
+.chord button {
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.chord button:hover {
+  background: var(--hover);
+}
+.chord .off {
+  padding: 0 4px;
+  color: var(--faint);
+}
+.chord .off .icon {
+  width: 11px;
+  height: 11px;
+}
+.chord.active {
+  padding: 0 9px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+}
+.chord.bad {
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+.keyboard :is(.plus, .back) {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+}
+.keyboard :is(.plus, .back):hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.keyboard :is(.plus, .back) .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.dialog.keyboard.drawn {
+  width: min(1060px, calc(100% - 32px));
+  height: min(800px, calc(100% - 24px));
+}
+.keyboard .switch {
+  margin: 0;
+}
+.keyboard .switch button {
+  min-width: 84px;
+}
+.keycaps {
+  flex: none;
+  container-type: inline-size;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--ground);
+  user-select: none;
+}
+.keyrow {
+  --u: calc(100cqw / 73);
+  display: flex;
+}
+.keyrow.first {
+  margin-bottom: 8px;
+}
+.keyrow > * {
+  width: calc(var(--w) * var(--u));
+  flex: none;
+}
+.keycap {
+  position: relative;
+  height: 50px;
+  padding: 0;
+  border: 2px solid var(--ground);
+  border-radius: 8px;
+  background: var(--raised);
+  background-clip: padding-box;
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+.keycap b {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.keycap span {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  left: 6px;
+  display: -webkit-box;
+  overflow: hidden;
+  max-height: 22px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.keycap.used {
+  background: color-mix(in srgb, var(--g) 52%, #15171b);
+  background-clip: padding-box;
+  color: #fff;
+  cursor: grab;
+}
+.keycap.more b::after {
+  content: '·';
+  margin-left: 3px;
+  color: var(--accent);
+}
+.keycap:hover:not(:disabled) {
+  filter: brightness(1.18);
+}
+.keycap.picked {
+  box-shadow: inset 0 0 0 1.5px var(--text);
+}
+.keycap.wanted {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.keycap.aimed {
+  background: var(--accent);
+  background-clip: padding-box;
+  color: var(--on-accent);
+}
+.keycap:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.keycap.kept {
+  background-image: repeating-linear-gradient(45deg, transparent 0 5px, #0004 5px 7px);
+}
+.keycap.mod {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  text-align: center;
+}
+.keycap.mod.down {
+  background: var(--accent);
+  background-clip: padding-box;
+  color: var(--on-accent);
+}
+.legend {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  color: var(--faint);
+  font-size: 11px;
+}
+.legend span::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 2px;
+  background: var(--g);
+}
+.lists {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.keyboard.drawn .lists {
+  gap: 18px;
+  border-block: 1px solid var(--line);
+}
+.keyboard.drawn .scroll {
+  margin: 0;
+  padding: 0 10px 0 0;
+  border: 0;
+}
+.keyboard .uses {
+  width: 300px;
+  flex: none;
+  overflow: auto;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.keyboard .grab {
+  cursor: grab;
+  touch-action: none;
+}
+.keyboard .grab::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--g);
+}
+.keyboard .line.on {
+  margin: 0 -6px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.use {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+}
+.use kbd {
+  width: 104px;
+  flex: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+}
+.use span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.use em {
+  flex: 1;
+  color: var(--faint);
+  font-style: normal;
+}
+.use.now {
+  background: var(--raised);
+}
+.use.aimed {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.use .off {
+  border: 0;
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+}
+.use .off .icon {
+  width: 11px;
+  height: 11px;
+}
+.keyboard {
+  animation: rise-in 0.3s var(--ease);
+}

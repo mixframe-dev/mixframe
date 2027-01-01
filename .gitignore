@@ -1,0 +1,15 @@
+node_modules
+dist
+demo-dist
+artifacts
+test/reference/out
+.env
+.env.local
+live-out
+app/out
+app/src-tauri/target
+app/src-tauri/gen
+docs/.vitepress/cache
+docs/.vitepress/dist
+.env
+.env.*

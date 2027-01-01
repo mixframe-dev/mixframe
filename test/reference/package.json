@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Runs the same edits through this editor and through another one, and compares. Not part of the package.",
+  "dependencies": {
+    "@cesdk/engine": "1.89.1"
+  }
+}

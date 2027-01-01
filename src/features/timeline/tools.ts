@@ -1,0 +1,68 @@
+import type { EditorTool } from '../../editor/feature';
+
+export const timelineTools: EditorTool[] = [
+  {
+    id: 'forward',
+    order: 20,
+    needs: 'trimTools',
+    label: 'Track select forward',
+    icon: 'selectForward',
+    about: 'Selects everything from where you click to the end. Hold Shift for one track',
+  },
+  {
+    id: 'backward',
+    order: 30,
+    needs: 'trimTools',
+    label: 'Track select backward',
+    icon: 'selectBackward',
+    about: 'Selects everything up to where you click. Hold Shift for one track',
+  },
+  {
+    id: 'ripple',
+    order: 40,
+    needs: 'trimTools',
+    label: 'Ripple edit',
+    icon: 'ripple',
+    about: 'Trims an edge and moves everything after it along',
+  },
+  {
+    id: 'roll',
+    order: 50,
+    needs: 'trimTools',
+    label: 'Rolling edit',
+    icon: 'roll',
+    about: 'Moves the cut between two clips. Nothing else shifts',
+  },
+  {
+    id: 'rate',
+    order: 60,
+    needs: 'trimTools',
+    label: 'Rate stretch',
+    icon: 'rate',
+    about: 'Drag an edge to play the clip faster or slower',
+  },
+  {
+    id: 'razor',
+    order: 70,
+    needs: 'trimTools',
+    label: 'Razor',
+    icon: 'razor',
+    about: 'Click a clip to cut it there. Hold Shift to cut every track',
+  },
+  {
+    id: 'slip',
+    order: 80,
+    needs: 'trimTools',
+    label: 'Slip',
+    icon: 'slip',
+    about: 'Shows another part of the footage. The clip stays where it is',
+  },
+  {
+    id: 'slide',
+    order: 90,
+    needs: 'trimTools',
+    label: 'Slide',
+    icon: 'slide',
+    about: 'Moves a clip between its neighbors, which are trimmed to fit',
+  },
+];

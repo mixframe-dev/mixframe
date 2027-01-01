@@ -1,0 +1,302 @@
+/* library */
+.shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shelf h3 {
+  margin-top: 8px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.chips {
+  display: flex;
+  gap: 5px;
+  margin: 0 -14px;
+  padding: 0 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chips button {
+  flex: none;
+  height: 27px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 12px;
+}
+.chips button:hover {
+  color: var(--text);
+}
+.chips [aria-pressed='true'] {
+  background: var(--text) !important;
+  color: var(--surface) !important;
+}
+.add {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 11px;
+  align-items: center;
+  padding: 11px 13px;
+  border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: 10px;
+  background: none;
+  font-weight: 500;
+  text-align: left;
+}
+.add:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.add .icon {
+  grid-row: span 2;
+  color: var(--muted);
+}
+.add small {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 10px 8px;
+}
+.card {
+  position: relative;
+  min-width: 0;
+}
+.card > button:first-child {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4/3;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9px;
+  background: var(--raised);
+  color: var(--muted);
+}
+.card > button:first-child:hover {
+  box-shadow: 0 0 0 1.5px var(--muted);
+}
+.card img,
+.card video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.card.cover :is(img, video) {
+  object-fit: cover;
+}
+.card.shape img {
+  width: 62%;
+}
+.card .name {
+  display: block;
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card em {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: #000a;
+  color: #fff;
+  font-size: 10.5px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.card .spinner {
+  position: absolute;
+}
+.remove {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: #000b;
+  color: #fff;
+  opacity: 0;
+}
+.remove .icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+.card:hover .remove,
+.remove:focus-visible {
+  opacity: 1;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 30%, #ffe9b8 0 9%, transparent 10%),
+    linear-gradient(168deg, transparent 56%, #1d3d35 57%),
+    linear-gradient(195deg, transparent 62%, #2f6b52 63%), linear-gradient(#3e6fb0, #f0a97e 72%);
+}
+.scene :is(i, b) {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+.scene.duo {
+  filter: grayscale(1) contrast(1.2) sepia(1) hue-rotate(260deg) saturate(3);
+}
+.scene.vig i,
+.scene.pix i,
+.scene.dots i {
+  display: block;
+}
+.scene.vig i {
+  background: radial-gradient(transparent 35%, #000d);
+}
+.scene.pix i {
+  backdrop-filter: blur(3px);
+  background: repeating-conic-gradient(#0003 0 25%, #fff2 0 50%) 0 0 / 14px 14px;
+}
+.scene.dots i {
+  background: radial-gradient(#000c 32%, transparent 36%) 0 0 / 7px 7px;
+}
+.scene.split b {
+  display: block;
+  background: inherit;
+  mix-blend-mode: screen;
+  transform: translateX(5px);
+  filter: hue-rotate(120deg);
+}
+.scene.key {
+  background: radial-gradient(circle at 50% 60%, #e8b48f 0 26%, transparent 27%), #22c55e;
+}
+.cut,
+.move {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.cut :is(i, b) {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #46618c, #2b3a58);
+}
+.cut b {
+  background: linear-gradient(135deg, #ffb38a, #d9603c);
+  animation: cut-fade 2s ease-in-out -1s infinite alternate paused;
+}
+.card:hover .cut b {
+  animation-play-state: running;
+}
+.cut:is(.cut-gradient-wipe, .cut-clock, .cut-iris, .cut-blinds, .cut-luma-fade) b {
+  animation-name: cut-wipe;
+}
+.cut:is(.cut-whip) b {
+  animation-name: cut-slide;
+}
+.cut:is(.cut-spin, .cut-zoom-through, .cut-film-burn, .cut-flash) b {
+  animation-name: cut-zoom;
+}
+.cut:is(.cut-fade-to-black, .cut-fade-to-white) :is(i, b) {
+  width: 40%;
+  animation: none;
+}
+.cut:is(.cut-fade-to-black, .cut-fade-to-white) b {
+  left: 60%;
+}
+.move {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.move :is(i, b) {
+  display: none;
+}
+.card:hover .move {
+  animation: move-fade 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+.card:hover .move-out {
+  animation-direction: reverse;
+}
+.card:hover .move-pan {
+  animation-name: move-rise;
+}
+.card:hover .move-slide {
+  animation-name: move-slide;
+}
+.card:hover :is(.move-zoom, .move-pop) {
+  animation-name: move-pop;
+}
+.card:hover .move-blur {
+  animation-name: move-blur;
+}
+.card:hover :is(.move-wipe, .move-typewriter_text) {
+  animation-name: move-wipe;
+}
+.card:hover .move-loop {
+  animation: move-breathe 1s ease-in-out infinite alternate;
+}
+.card:hover :is(.move-spin, .move-spin_loop) {
+  animation-name: move-spin;
+}
+.card:hover .move-sway_loop {
+  animation-name: move-sway;
+}
+.card:hover .move-jump_loop {
+  animation-name: move-jump;
+}
+.card:hover .move-fade_loop {
+  animation-name: move-fade;
+}
+@media (pointer: coarse) {
+  .remove {
+    opacity: 1;
+  }
+}
+.phone .cards {
+  gap: 12px 10px;
+}
+.card .open {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #000a;
+  color: #fff;
+  opacity: 0;
+}
+.card .open .icon {
+  width: 15px;
+  height: 15px;
+}
+.card:hover .open,
+.card .open:focus-visible,
+.phone .card .open {
+  opacity: 1;
+}
+.card:hover .move:is(.move-letters_text, .move-letters_text_loop) {
+  animation-name: move-rise;
+}
