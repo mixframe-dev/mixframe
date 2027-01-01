@@ -143,7 +143,7 @@ const USES = [
       <p>The source is open to read and change. Every release becomes MIT after two years.</p>
       <div class="acts">
         <a class="act main" :href="withBase('/start')">Read the docs</a>
-        <a class="act" href="https://github.com/mixframe/mixframe">View on GitHub</a>
+        <a class="act" href="https://github.com/mixframe-dev/mixframe">View on GitHub</a>
       </div>
     </section>
 

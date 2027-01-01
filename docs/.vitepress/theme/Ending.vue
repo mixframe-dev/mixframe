@@ -2,7 +2,7 @@
 import { withBase } from 'vitepress';
 import { downloads } from './downloads';
 
-const SOURCE = 'https://github.com/mixframe/mixframe';
+const SOURCE = 'https://github.com/mixframe-dev/mixframe';
 const COLUMNS: [string, [string, string][]][] = [
   [
     'Product',

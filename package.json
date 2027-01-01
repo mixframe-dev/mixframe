@@ -14,12 +14,12 @@
   ],
   "license": "FSL-1.1-MIT",
   "author": "Mixframe (https://mixframe.dev)",
-  "homepage": "https://github.com/mixframe/mixframe#readme",
+  "homepage": "https://github.com/mixframe-dev/mixframe#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mixframe/mixframe.git"
+    "url": "git+https://github.com/mixframe-dev/mixframe.git"
   },
-  "bugs": "https://github.com/mixframe/mixframe/issues",
+  "bugs": "https://github.com/mixframe-dev/mixframe/issues",
   "publishConfig": {
     "access": "public"
   },
@@ -109,6 +109,7 @@
     "make:app:linux": "node scripts/app.mjs linux",
     "make:app:ios": "node scripts/app.mjs ios",
     "dev:app": "node scripts/app.mjs dev",
+    "release:github:app:macos": "gh release create latest artifacts/app/macos/Mixframe_0.37.0_universal.dmg --title 'Mixframe for MacOS'",
     "serve": "vite preview",
     "serve:demo": "npx serve ./demo-dist",
     "typecheck": "vue-tsc --noEmit",

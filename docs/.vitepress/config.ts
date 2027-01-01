@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress';
 import pkg from '../../package.json' with { type: 'json' };
 
-const SOURCE = 'https://github.com/mixframe/mixframe';
+const SOURCE = 'https://github.com/mixframe-dev/mixframe';
 const base = process.env['DOCS_BASE'] || '/';
 /** What scripts/site.mjs has to offer. Nothing while writing with `npm run dev:docs`. */
 const downloads = JSON.parse(process.env['DOCS_DOWNLOADS'] || '[]') as { target: string }[];
