@@ -9,8 +9,8 @@ const COLUMNS: [string, [string, string][]][] = [
     [
       ['Open the app', '/app/'],
       ...(downloads.length ? ([['Download', '/#download']] as [string, string][]) : []),
-      ['Video editing', '/editing'],
-      ['Image editing', '/image'],
+      ['Video editing', '/video-editor/'],
+      ['Image editing', '/image-editor/'],
     ],
   ],
   [

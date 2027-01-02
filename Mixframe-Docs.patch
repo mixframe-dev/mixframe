@@ -1,0 +1,494 @@
+diff --git a/README.md b/README.md
+index 01d1240..dc05548 100644
+--- a/README.md
++++ b/README.md
+@@ -114,6 +114,10 @@ To handle saving and exporting yourself, use `callbacks: { onSave, onLoad, onExp
+ | [Commands and plugins](./docs/plugins.md)                                                | Effects, importers, tools for agents                              |
+ | [A website for it](./docs/hosting.md)                                                    | The product, the app, the SDK and these guides on any static host |
+ 
++## Building Mixframe
++
++Read the [product vision](docs/vision.md) and [application portfolio](docs/portfolio.md) for the direction of the suite. The [architecture audit](docs/platform-audit.md) describes the current implementation. The [target architecture](docs/platform-design.md), [integration experiments](docs/integration-strategy.md) and [roadmap](docs/platform-roadmap.md) cover proposed work. Use the [development handbook](docs/agent-handbook.md) to plan and verify a change.
++
+ ## Develop
+ 
+ ```sh
+diff --git a/docs/.vitepress/config.ts b/docs/.vitepress/config.ts
+index 12d0d7d..6d93a74 100644
+--- a/docs/.vitepress/config.ts
++++ b/docs/.vitepress/config.ts
+@@ -93,6 +93,18 @@ export default defineConfig({
+           { text: 'Hosting this website', link: '/hosting' },
+         ],
+       },
++      {
++        text: 'Building Mixframe',
++        items: [
++          { text: 'Product vision and strategy', link: '/vision' },
++          { text: 'Application portfolio', link: '/portfolio' },
++          { text: 'Current architecture audit', link: '/platform-audit' },
++          { text: 'Target architecture', link: '/platform-design' },
++          { text: 'Technical integration strategy', link: '/integration-strategy' },
++          { text: 'Implementation roadmap', link: '/platform-roadmap' },
++          { text: 'Agent development handbook', link: '/agent-handbook' },
++        ],
++      },
+     ],
+     editLink: { pattern: `${SOURCE}/edit/main/docs/:path`, text: 'Improve this page' },
+   },
+diff --git a/docs/agent-handbook.md b/docs/agent-handbook.md
+new file mode 100644
+index 0000000..23595c1
+--- /dev/null
++++ b/docs/agent-handbook.md
+@@ -0,0 +1,60 @@
++# Agent development handbook
++
++Use this guide when implementing a change or designing an operation for the in-product agent. The same discipline applies to both. Start with an observable user edit, identify who owns its data and define what counts as success before changing code.
++
++## Find the right place to work
++
++| Task | Start here | Verify |
++| --- | --- | --- |
++| Add a saved property | [Schema](../src/scene/document/schema.ts), [serialization](../src/scene/document/serialize.ts) and evaluator | Old fixture, missing value, explicit value, save and reopen |
++| Add an editing operation | [Commands](../src/scene/commands.ts) and [command runner](../src/core/commands.ts) | Valid, invalid, locked, undo and redo |
++| Expose an operation to agents | [Tool discovery](../src/scene/agent/tools.ts) and [API generator](../scripts/agent-api.mjs) | Assistant and MCP visibility plus direct invocation |
++| Add a panel or gesture | [Feature interface](../src/editor/feature.ts) and nearest existing feature | Selection changes, focus, keyboard, touch, cleanup |
++| Change a rendered result | [Runtime](../src/render/runtime.ts), visual backend or sound graph | Preview, still or audio, export and clean Node process |
++| Add an application | [Products](../src/products), [build](../scripts/build.mjs) and package exports | Isolated import, suite launcher, project association and distribution |
++
++### Before editing
++
++Read [the architecture rules](architecture.md) and the relevant public SDK guide. Record the revision and inspect local changes. Trace one comparable operation from UI to document, renderer and test. Identify what already exists and list which behavior must remain unchanged.
++
++### While implementing
++
++Keep document edits in commands. Use actions for opening panels or requesting a file. Let the host supply storage and credentials. Do not edit generated method lists by hand. If a new public method should appear there, check the generator's class list and exclusions, run the generator and inspect the diff.
++
++Give commands a stable ID, a short purpose, input types and units, preconditions and a result that names the affected objects. Validate finite numbers, bounds, target existence and locks before mutation. An operation with an external side effect must explain what undo can reverse.
++
++<!-- page -->
++
++## Worked assignment · a picture-locked cue
++
++**Proposed work, not a shipped command.** Add a picture anchor to an existing musical cue once score data exists. Keep the existing note velocities, instrument, duration and all other cue positions unchanged. Exclude new synthesis, snapping UI and automatic tempo solving.
++
++**Fixture.** Use a 24 fps scene with a 48 kHz output. Place two cues at quarter-note offset 20 from the origin at 120 BPM. Give the first a frame anchor at index 240. Leave the second beat-locked. Change tempo to 100 BPM.
++
++| Check | Expected observation |
++| --- | --- |
++| Placement | First cue stays at sample 480,000. Second moves to 576,000. |
++| Agent operation | Reports the changed cue ID, anchor mode and frame. A repeated identical request leaves the saved value unchanged. |
++| Undo and redo | Undo the tempo edit once to restore both positions. Undo the anchor separately. Redo both and check the saved data. |
++| Invalid input | Missing cue, locked target or negative frame fails without creating a history step. |
++| Reopen and render | Browser and Node agree on scheduled sample positions. Verify with an impulse fixture independent of instrument attack. |
++
++### Checks to run in the repository
++
++Run from the root after installing the locked dependencies. Start with the relevant tests and expand according to the changed surface.
++
++```sh
++npm test -- test/unit/architecture.test.ts test/unit/commands.test.ts
++npm test
++npm run build
++```
++
++For editor changes run `npm run test:browser` and the appropriate WebKit checks. For runtime changes run `npm run test:node` and `npm run test:render` after building, then add a focused audio fixture when changing sound. The image suite alone cannot establish timing. For guide changes run `npx vitepress build docs`.
++
++### Handoff
++
++Report the baseline, changed files, public behavior, migration implications, commands run and precise results. Identify checks skipped and why. Include a reproduction path for failures. Keep scope decisions and unresolved questions separate from verified observations.
++
++---
++
++[Implementation roadmap](platform-roadmap.md)
+diff --git a/docs/architecture.md b/docs/architecture.md
+index f11f54f..0a4c71f 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -1,5 +1,7 @@
+ # How it is put together
+ 
++For a source-level walkthrough, see the [architecture audit](platform-audit.md). For proposed changes, start with the [product vision](vision.md) and [target architecture](platform-design.md).
++
+ One platform, with an editor for each kind of work on top. The video editor is the first, an image editor the second. Both are lists of the same features. `products/suite` puts several of them behind one front page; `products/suite/apps.ts` is the list of all there are, and adding a line there brings a new one to every suite and to the app.
+ 
+ ## Layers
+diff --git a/docs/integration-strategy.md b/docs/integration-strategy.md
+new file mode 100644
+index 0000000..d8ffa36
+--- /dev/null
++++ b/docs/integration-strategy.md
+@@ -0,0 +1,86 @@
++# Technical integration strategy
++
++Build each integration around one job a creator can finish. The following experiments are proposals. Keep each behind a feature switch until it passes its browser, persistence and headless checks. Record the exact dependency revision and inspect its dependencies, example assets and distribution terms before shipping.
++
++## Generate · reuse the existing forms
++
++**First job.** A user generates two poster candidates, compares them, places one on a design page and returns to the other after reopening. The same job can start through the inference SDK without mounting an editor.
++
++1. Start from [inference](inference.md), [model types](../src/ai/model-types.ts) and the existing [panels](../src/features/generate/panels.ts). Choose two local test providers with different requirements. One accepts prompt and dimensions. The other requires an image and accepts a strength value.
++2. Build a common form from the selected model description. Keep the prompt, references and advanced settings visible in a predictable order. Restore per-model drafts. On submit, validate and send only fields accepted by the active model.
++3. Give each run an ID independent of the placement. Track waiting, running, succeeded, failed and cancelled. Distinguish cancelling local observation from confirmed provider cancellation. Never resubmit a paid job just because a view remounted.
++4. Store resolved media with the existing [project storage](projects.md). Retain the model ID, sanitized parameters and input references according to host policy. Exclude secrets and expiring download URLs. Distinguish running again from reusing a saved result.
++5. Make placement a separate undoable command targeting a stable page or track. Recheck that the target exists. Provide a visible choice of fit, fill or original size. If placement fails, the result remains in the library.
++
++**Pass condition.** Run both paths against the same fixture provider and compare normalized payloads. Switch models mid-job, deliver a late result twice and delete the target. There must be one saved result, no unwanted placement and no second provider call. Undoing placement must leave the asset in the library.
++
++**Defer** a new job service until the existing inference and storage interfaces demonstrably cannot represent this workflow.
++
++<!-- page -->
++
++## Music · evaluate Audio UI as a musical engine
++
++**First job.** Write a short editable cue under dialogue. Audition a replacement loop without restarting picture. Change tempo, pin the final hit to a marker and export a mix and music-only stem.
++
++Use the [Audio UI DAW source at 331d6d8](https://github.com/ouestlabs/audio-ui/tree/331d6d83155d33568149af5411245a6473658dd3/apps/daw/src/lib) as a reference. Its arrangement session creates models and history. Its player supplies live playback and renderArrangement for offline samples. Its clip player uses AudioWorklet. The React application and its page-level session are poor boundaries for a Vue SDK.
++
++### Implementation sequence
++
++1. **Persist a minimal score.** Store tempo events, instrument references, clips and note events with stable IDs. Keep tick units, velocity range and instrument defaults explicit. Support a single command that edits several notes and produces one undo entry.
++2. **Prove a bounce first.** Render a known beat interval at 48 kHz. With the same inputs, compare browser and clean Node output. Test instrument-only material and a recorded loop separately. A working OfflineAudioContext alone says little about worklet loading.
++3. **Connect one source.** Follow [voice.ts](../src/render/audio/voice.ts) as a precedent for supplying derived audio. Start with a cached PCM mix for a single score. Feed it into the existing graph once. Do not apply master gain or compression twice.
++4. **Make revision fast.** Key the cache by score revision, sample hashes, device versions, tempo and sample rate. Recompute affected bars with sufficient lead-in for held notes and tails for delays. Compare a seek into a held note against continuous playback.
++5. **Add live editing.** Drive scheduling from the existing transport. Use a piano roll, device controls and a loop browser as views over the saved score. Route separate tracks only when independent sends or stems require them.
++
++### Decision rule
++
++If the Node experiment fails, record the failing dependency. Offer an explicit render from a current frozen stem or reject export with a helpful reason. An outdated bounce must never silently replace a revised score. Keep the original MIDI data with the project.
++
++For sample discovery, begin with user-provided assets. Index tempo, key, instrument, source and usage information. Preview changes without committing. A user accepting a loop should be able to recover its original timing.
++
++<!-- page -->
++
++## Motion and 3D · test PlayCanvas inside the compositor
++
++**First job.** Render two intersecting planes, a lit model and an animated camera between two ordinary Mixframe layers. Mask the result, seek backward and export a transparent still. This exposes ordering, depth, alpha and clock failures in one small scene.
++
++Use the [standalone PlayCanvas engine](https://developer.playcanvas.com/user-manual/engine/standalone/) as the first candidate. [Camera render targets](https://developer.playcanvas.com/user-manual/graphics/cameras/multiple-cameras/) offer a useful boundary. The existing [PixiJS backend](../src/render/backend.ts) should still compose the final frame.
++
++1. **Build one scene adapter.** Map block IDs to entities. Translate transform, material, camera and light properties. Keep only serializable values and asset references in the document. Dispose resources when the scene closes.
++2. **Control time from Mixframe.** Set evaluated values for a requested time and render once. Verify frames 0, 12, 48, 12 in that order. Require the two frame-12 images to agree. Disable unseeded simulation in the fixture.
++3. **Establish a visual reference.** Start with an isolated render target. Composite its color and alpha as one layer. Check premultiplied edges on black and white, texture orientation, color conversion, resize and resource disposal.
++4. **Measure integration cost.** Compare the isolated transfer with a shared WebGL2 experiment. Capture frame time, memory, readbacks and context restoration. Alternate ordinary PixiJS masks and blends before and after each 3D draw to catch stale state.
++5. **Test all advertised paths.** Force the native Node path separately from Chrome. Repeat on the target WebViews. Record unsupported extensions and shader diagnostics. Never let a Chrome fallback count as a browserless pass.
++
++A flattened 3D pass only shares depth inside that pass. Put layers that must intersect into one depth group. Preserve ordinary 2D ordering outside it. Offer the first camera and layer tools in Motion before taking on mesh topology.
++
++**Next modeling milestone.** Import a small mesh, edit a face, rebuild normals and bounds, undo, then reload. Prove that the original source asset remains unchanged. Evaluate geometry tooling independently of the renderer choice.
++
++<!-- page -->
++
++## Distribution · ship the same work through each surface
++
++Start from [the rendering guide](rendering.md), [the app build](desktop.md) and [hosting](hosting.md). Keep an editable fixture with known assets alongside each experiment. Record the actual runtime, renderer selection, available codecs, fonts and dependency versions in test results.
++
++| Target | Required demonstration |
++| --- | --- |
++| Embedded SDK | Mount only Image in a clean host. Inspect the network log for unwanted music or 3D chunks. Unmount and reopen without retained listeners or devices. |
++| Browser suite | Create a project in one editor, save, leave and reopen. Verify stable IDs, local media and undo for a new edit. |
++| Node and CLI | Render a fixture without mounting Vue. Force the Node renderer, then compare with a separate Chrome job. Verify output dimensions, duration and audio. |
++| Tauri desktop | Open a local project, move its folder, relink media, save and export. Exercise a cancelled write and verify the last good project survives. |
++| Mobile | Test touch selection, background and resume, imported file ownership, memory pressure and export on a real device. Keep untested targets marked unverified. |
++| Agent and MCP | List tools on the same document, perform one edit and inspect the result. Repeat with a locked selection and a missing provider. |
++
++### Turn a feature into an independently loadable editor
++
++Follow [the image product](../src/products/image/index.ts). Compose existing features, define a blank job, arrange the shell and supply shortcuts. Add an entry file, inspect both the build entry list and output handling in [build.mjs](../scripts/build.mjs), and expose the package subpath in [package.json](../package.json). Register the loader in [apps.ts](../src/products/suite/apps.ts). Check app configuration, recent projects and file matching separately.
++
++Test the published shape from a clean consumer. Import the subpath, check declarations, open a blank project, save and reopen through the suite. Compare bundle sizes with the pre-change build. A product that only works through development aliases is unfinished.
++
++### When a platform cannot execute the work
++
++Expose a capability report before accepting a job. Offer a supported substitute with the user's agreement, preserve the editable source and identify the renderer used in the export record. A missing feature must not produce a successful blank frame or silent mix.
++
++---
++
++[Target architecture](platform-design.md) · [Implementation roadmap](platform-roadmap.md)
+diff --git a/docs/platform-audit.md b/docs/platform-audit.md
+new file mode 100644
+index 0000000..64109a0
+--- /dev/null
++++ b/docs/platform-audit.md
+@@ -0,0 +1,40 @@
++# Current architecture audit
++
++**Baseline** · [Mixframe 0.37.0 at 824b900](https://github.com/mixframe-dev/mixframe/tree/824b900f7317e56cef71ad2aabec29cea673caaf). This source review describes the paths that matter for the next editors. It does not certify renderer parity, third-party integrations or device performance. For the dependency rules, see [How it is put together](architecture.md).
++
++## Follow an edit through the code
++
++1. **Choose a product.** [apps.ts](../src/products/suite/apps.ts) holds the built-in IDs and loaders. [Suite](../src/products/suite/index.ts) loads the selected editor. The [image product](../src/products/image/index.ts) selects features, layout, keys and a blank design. Product identity matters to project discovery.
++2. **Create the scene.** In [SceneAPI](../src/scene/api/scene.ts), createDesign builds on create. The [schema](../src/scene/document/schema.ts) defines Video and Design modes. Pages and pictures can share a timeless scene. A workspace change alone need not migrate the document.
++3. **Apply an edit.** [Scene commands](../src/scene/commands.ts) supply the editing vocabulary. The [command runner](../src/core/commands.ts) checks parameters and availability, marks the document and handles undo. [sceneDocument](../src/scene/scene-document.ts) connects history and serialization to project storage.
++4. **Evaluate and render.** The [evaluator](../src/scene/document/evaluator.ts) reads the scene. [compile](../src/render/compile.ts) translates media needs into a Miraiclip project and registers a root visual clip. [The backend](../src/render/backend.ts) draws the block tree with PixiJS. The compiled timeline is derived data.
++5. **Play and export.** [runtime.ts](../src/render/runtime.ts) connects preview and export. [output.ts](../src/render/audio/output.ts) and [mix.ts](../src/render/audio/mix.ts) both construct the [SoundGraph](../src/render/audio/graph.ts). An instrument should reach this shared path before a second mixer is considered.
++
++**Implication.** A new editable object belongs in the Mixframe document. Translating it into media for playback is a separate responsibility. Persisting the derived timeline as a second source of truth would make undo, relinking and revision harder.
++
++<!-- page -->
++
++## Where expansion puts pressure on the design
++
++| Evidence in the current tree | Consequence and next check |
++| --- | --- |
++| [Agent tools](../src/scene/agent/tools.ts) filter command names with TIMED and STILL and select one of two guides. | A new music command could appear in Design by accident. Snapshot today's lists before changing discovery. |
++| [The API generator](../scripts/agent-api.mjs) enumerates selected API classes and excludes some methods. | Adding a public method alone cannot establish agent support. Test discovery and invocation separately. |
++| [Generate](../src/features/generate/index.ts) already supplies panels, jobs and connection UI. [Inference](../src/ai/inference.ts) also runs independently. | Prove that one model description drives both a standalone form and an embedded panel. Avoid a duplicate provider registry. |
++| [Perspective](../src/scene/canvas/perspective.ts) projects a flat box. | A tilted layer does not share a depth buffer with its neighbors. Preserve old projections when introducing a camera. |
++| [Node setup](../src/node/index.ts) provides offline sound and a [canvas adapter](../src/node/canvas.ts). | Existing APIs do not establish worklet or 3D compatibility. Test a cold process with the new dependencies. |
++| The [CLI](../src/cli.ts) dispatches named tasks including render and MCP. | A scene command does not automatically become a shell command. Document its real invocation path. |
++
++## Failure semantics worth preserving
++
++The command runner rolls back synchronous failures and can roll back a rejected promise before the event loop advances. A late failure may follow an unrelated edit. The agent's multi-step tool also says earlier steps remain applied when a later step fails. One undo entry does not guarantee an atomic transaction.
++
++For a long generation job, capture the intended project and target, run the request away from document history, then validate both again before placement. If the target disappeared, keep the asset available and report that placement was skipped. Test that undo preserves an unrelated intervening edit.
++
++## Evidence still needed
++
++Measure startup cost for each distribution, inspect a real project after a cross-editor handoff, test offline effects after a mid-note seek and compare browser and Node renders on translucent edges. Keep these as open questions until a reproducible fixture and results exist.
++
++---
++
++[Application portfolio](portfolio.md) · [Target architecture](platform-design.md)
+diff --git a/docs/platform-design.md b/docs/platform-design.md
+new file mode 100644
+index 0000000..0a2f9af
+--- /dev/null
++++ b/docs/platform-design.md
+@@ -0,0 +1,55 @@
++# Target architecture and engineering principles
++
++This proposal extends the layers in [the current architecture](architecture.md). Keep the existing package, separate entry points and feature composition. Add a new dependency only after measuring what it costs a host that never uses it.
++
++## Separate the choices a host makes
++
++| Question | Owner | Example |
++| --- | --- | --- |
++| What launches and opens this file? | Product and project association | Video |
++| How does the document interpret time? | Scene and evaluator | Timed scene with a musical map |
++| Which operations are meaningful here? | Command definitions, scene and selection | Move a cue, edit a note |
++| Which operations can run here? | Runtime, providers and host policy | Offline instrument available, network provider disabled |
++| Which controls are visible? | Workspace and feature layout | Piano roll below the picture |
++
++A host hiding a control has made a presentation choice. Enforce permissions at execution too. A headless command should work with no visible panel when the document, host and runtime permit it.
++
++## Migrate one capability at a time
++
++1. Capture the existing Design and Video tool lists and disabled reasons for blank, selected and locked fixtures. Preserve identifiers used by saved projects and external agents.
++2. Add optional requirements to a small family of commands. Use explicit concepts such as timed scene, editable selection and installed instrument. Keep the compatibility filter for untouched commands.
++3. Resolve requirements once for UI controls, agent discovery and execution. Report missing, disabled or denied separately. Recheck selection and locks when the command runs.
++4. Compare old and new lists. Explain intentional differences in tests. Generate short task instructions from active features, including what they can inspect.
++5. Retire each name-based rule only after every affected command has coverage. Keep old scene modes readable. A new workspace need not add a new mode.
++
++**Example.** A video editor with musical tools enabled should accept a note edit in a selected MIDI clip. A video editor with no instrument renderer may still inspect the notes. An image-only host should never offer that operation. This distinction makes a partially supported document understandable without silently damaging it.
++
++<!-- page -->
++
++## Make ownership explicit at each handoff
++
++Keep stable IDs for source assets, editable objects and placements. A proposed linked composition has an ID, a source revision and placement-local timing and transforms. A cached rendered image has a fingerprint of those inputs and can be discarded. A model result has an asset ID and provenance. It becomes editable media when placed.
++
++| User choice | Meaning on the next revision |
++| --- | --- |
++| Place a linked composition | Local framing stays local. Show affected placements before updating their source revision. |
++| Make independent | Copy the editable subtree, remap internal references and retain shared immutable media. |
++| Render a copy | Save a derived asset with the source revision and settings. Later source edits leave the copy unchanged. |
++
++Start with links inside a single project. Detect cycles before committing a link. If a referenced asset is missing, retain its identifier and offer relinking. Reject a final render that requires missing inputs unless the caller explicitly selects an available substitute.
++
++## Establish a common time contract
++
++Use the scene's existing timing for editorial placement. Keep musical events in beats or ticks and convert through the tempo map. Keep a picture pin as a frame index with a rational frame rate. Derive sample positions directly from absolute time at the output rate, rounding once at the boundary.
++
++At 24 fps and 48 kHz, frame 240 starts at sample 480,000. A cue 20 quarter notes from the origin at 120 BPM starts there too. At 100 BPM the beat-locked cue moves to 12 seconds. A frame-locked cue stays at 10 seconds. If one event must satisfy both, show the conflict and offer a tempo adjustment or a change of anchor.
++
++For fractional rates such as 24000/1001, compute each boundary from its index. Do not accumulate rounded frame durations. Use the same conversion for preview, offline audio, automation, frame grabs and export ranges.
++
++## Keep platform details at the edges
++
++The SDK owns project meaning and validation. Runtime adapters own canvas, codecs, audio devices and file access. Vue owns presentation. Tauri owns platform integration. Keep live graphics objects, provider secrets, temporary URLs and operating-system handles out of saved scenes. Recreate them from asset references and host configuration on open.
++
++---
++
++[Current architecture audit](platform-audit.md) · [Technical integration strategy](integration-strategy.md)
+diff --git a/docs/platform-roadmap.md b/docs/platform-roadmap.md
+new file mode 100644
+index 0000000..f356456
+--- /dev/null
++++ b/docs/platform-roadmap.md
+@@ -0,0 +1,52 @@
++# Implementation roadmap
++
++This is a proposed order of work, with release decisions based on evidence. The fastest way to exercise the whole SDK is a small Generate editor. Music and 3D carry larger runtime risks. Investigate those risks early, before committing to production interfaces.
++
++## First four pull requests
++
++| Work | Deliverable | Evidence required to merge |
++| --- | --- | --- |
++| 01 · Capture current behavior | Small Design and Video scenes, a locked variant of each, tool-list snapshots and two representative output frames. | Existing fixtures reopen. Tests explain intentionally different tool lists. No changes to public behavior. |
++| 02 · Add capability checks | Migrate one family of time-dependent commands to explicit requirements. Keep compatibility for every other family. | UI, SDK and MCP agree on availability for those fixtures. Calling a denied command directly leaves history unchanged. |
++| 03 · Prove a reusable model form | Two local providers, a shared form and draft handling in the existing Generate panel. | Switching models drops invalid outgoing fields. Browser and headless calls produce equivalent payloads. No live credentials required. |
++| 04 · Offer standalone Generate | A lazy product, jobs and a result library using the same form. Support placing a result on an existing design. | A clean installed package opens the editor. Save and reopen preserve results. Undo removes the placement. An Image-only host avoids the extra editor. |
++
++Work 03 can start as soon as the baseline fixtures exist. Work 04 depends on the form and on explicit capability checks for its actions. Avoid making the first release wait for a full rewrite of command discovery.
++
++## Investigations to start alongside the first release
++
++- **Music.** Bounce an instrument plus one recorded loop in a browser and in Node. Identify which modules import page state or require worklets. Save a sample comparison and the exact environment.
++- **3D.** Render a transparent PlayCanvas scene within PixiJS. Check out-of-order seeks and verify a normal masked image renders correctly immediately afterward. Save reference frames and timings.
++- **Handoff.** Place a design twice, once linked and once independent. Change one word. Verify only the linked title updates. Begin within a single saved project.
++
++Each investigation ends with a short decision record. Include the tested revision, failures, alternatives, whether the experiment can graduate and the smallest next change.
++
++<!-- page -->
++
++## From experiments to releases
++
++| Milestone | Depends on | Completion test |
++| --- | --- | --- |
++| Editable score in Video | Validated bounce and time conversion | Edit notes against picture, seek, undo, reopen and render the same final hit. |
++| Independent Music editor | Editable score and sample access | Start without video. Audition, arrange and replace a loop. Export a mix and individual stems. |
++| Motion workspace | Editable composition handoff | Open a title from Video, change text and curves, then return to the same shot and playhead. |
++| Camera and depth groups | Passing 3D experiment and Motion time evaluation | Two planes intersect correctly under an animated camera. Existing 2D designs render unchanged. |
++| 3D scene editor | Camera, hierarchy and asset handling | Import a model, edit its material and lighting, reopen and render it from a second camera. |
++| Mesh tools | Geometry persistence and undo | Extrude selected faces, undo, redo and round-trip an exported mesh. |
++| Dedicated Audio editor | Evidence of a separate recording workflow | Repair a selected region and compare it with the original in two edits. |
++
++Music and Motion can advance independently. A failed 3D experiment does not block 2D motion design. A failed live scheduling experiment can still yield an offline score workflow if the limitation is visible and the saved score stays editable.
++
++## Release review
++
++Before exposing a new default in the free app, install the built SDK in a separate host. Run the target workflow with no cloud credentials, then with a configured provider when applicable. Repeat the promised headless operation and the relevant binary checks. Compare with the baseline for startup size, output quality and project reopening.
++
++**Roll back the feature independently.** Keep its loader optional. If a saved project includes unsupported data, retain the data and explain the missing capability or open read-only. Exercise that path before shipping a new format.
++
++## What to postpone
++
++Defer cross-project live links, a native audio plug-in host and advanced simulation until the simpler workflows expose a concrete limitation. Record each deferral with the user task that would justify revisiting it. Avoid using the number of editor icons as a measure of progress.
++
++---
++
++[Technical integration strategy](integration-strategy.md) · [Agent development handbook](agent-handbook.md)
+diff --git a/docs/portfolio.md b/docs/portfolio.md
+new file mode 100644
+index 0000000..a5a5292
+--- /dev/null
++++ b/docs/portfolio.md
+@@ -0,0 +1,57 @@
++# Application portfolio and capability matrix
++
++This is a workflow inventory for SDK 0.37.0 and a proposed expansion plan. A workflow describes what someone can make. A product ID selects an editor. A scene mode describes how the document behaves. They need not have the same name or count.
++
++## What exists and what comes next
++
++| Workflow | State | Main object and useful deliverable |
++| --- | --- | --- |
++| Image | Existing, via image | Layers, masks, text and adjustments. Retouch a photograph and export a picture. |
++| Design and decks | Existing, via image | Pages, artwork and typography. Build a multi-page design and reuse its assets. |
++| Video | Existing, via video | Tracks, sequences, shots and sound. Deliver an edited film or exchange a timeline. |
++| Generate | Features exist. Standalone editor proposed | A model form, references and job results. Choose a variant and place it in an editor. |
++| Motion | Animation exists. Dedicated workspace proposed | Time-varying layers, rigs and cameras. Deliver an editable title sequence. |
++| Music | Proposed | Notes, samples, instruments and a tempo map. Score to picture and deliver a mix and stems. |
++| Audio | Mixing exists. Dedicated workspace optional | Recordings, fades, processing and routing. Clean dialogue and deliver a mastered file. |
++| 3D | Proposed | Meshes, materials, lights and cameras. Assemble a scene, edit geometry and deliver a shot or reusable asset. |
++
++Only `image` and `video` are built-in suite IDs at the audit baseline. See [suite configuration](suite.md). Do not pass proposed IDs to a released SDK. Treat professional reference applications as workflow benchmarks. Feature parity requires its own evidence.
++
++## Decide whether to add a product
++
++Start with a feature if the main task fits an existing canvas or timeline. Add a workspace when the user needs a different arrangement of the same tools. Register a suite product when someone can start a distinct job from the launcher, reopen it unambiguously and finish it independently.
++
++For example, adding a drum pattern to a film belongs in Video. A musician opening a blank arrangement without picture needs a Music entry point. Both should edit the same pattern data.
++
++<!-- page -->
++
++## Proposed capability matrix
++
++**Core** means the default workspace exposes the capability. **Add** means a host can opt in. A dash means the base editor can omit it. This table is a design target, not a compatibility report.
++
++| Workflow | Pages | Picture time | Musical time | Mixer | 3D view | Model forms |
++| --- | --- | --- | --- | --- | --- | --- |
++| Image | Add | — | — | — | — | Add |
++| Design | Core | Add | — | — | Add | Add |
++| Video | Add | Core | Add | Core | Add | Add |
++| Motion | Add | Core | Add | Add | Core | Add |
++| Music | — | Add | Core | Core | — | Add |
++| Audio | — | Add | Add | Core | — | Add |
++| 3D | — | Add | — | — | Core | Add |
++| Generate | — | Add | — | — | Add | Core |
++
++Every row shares asset references, project persistence, command discovery, undo for document edits, and an explicit export contract. A dash does not authorize stripping data. An editor that cannot interpret a block must preserve it or decline the edit safely.
++
++## What each new experience must prove
++
++- **Generate.** Select two models with different inputs. Switching models preserves applicable fields, flags incompatible references and excludes hidden values from the request. A completed result survives reopening and can be placed once.
++- **Music.** Audition loops against picture, change one instrument, move a cue and render stems. Notes remain editable after reopening. A hit locked to a frame survives a tempo change.
++- **Motion.** Animate a layered title under a camera. Reopen it from the cut, change the text and see the revised shot without baking the title.
++- **3D.** First prove scene assembly with imported objects, selection, hierarchy, materials and cameras. Mesh editing is a second milestone. Select faces, extrude, undo and round-trip the geometry before advertising modeling.
++- **Audio.** Show an independent need beyond the current mixer. A good test is repairing a short selection in an interview, comparing before and after, then using the repaired source in two edits.
++
++Consider additional categories only after naming the current workaround, the shared capabilities they consume and a realistic first export.
++
++---
++
++[Product vision and strategy](vision.md) · [Current architecture audit](platform-audit.md)
+diff --git a/docs/vision.md b/docs/vision.md
+new file mode 100644
+index 0000000..e644788
+--- /dev/null
++++ b/docs/vision.md
+@@ -0,0 +1,52 @@
++# Product vision and strategy
++
++Mixframe is a free creative suite and an embeddable SDK for making images, presentations, films, music and 3D scenes. The aim is for an editor, a developer and an agent to have the same creative control over the same work. Some of these applications are still proposals. The [portfolio](portfolio.md) records where each stands.
++
++## One job, many disciplines
++
++Imagine cutting a 30-second launch film. The designer has already built a title card for the pitch deck. The editor wants that typography over the product shot, the camera to settle on the final word and the score to resolve as the logo appears. Then the client changes the product name and cuts twelve frames.
++
++In the suite we want to build, the editor can place the title as an editable composition, open its layers, pin a musical event to the reveal and ask the agent to shorten the lead-in. Before committing, the editor can see which timings will move and which placements share the title. The client still gets a film, a deck and a poster. The next revision starts from the same editable material.
++
++That revision is the test of the product. Importing a flat title image and a finished music file can deliver the first cut. Preserving type, timing, instruments and relationships makes the second cut easier.
++
++## What a creator should recognize everywhere
++
++- **A familiar frame.** Choose material in a library, work on a central canvas or arrangement, select an object and inspect its properties. Put time controls where time matters. Leave room for the artwork.
++- **A specialist tool where it counts.** A piano roll, a path editor and a 3D viewport demand different gestures. They can share selection rules, keyboard focus, menus, undo and an inspector.
++- **An editable result.** A person can inspect what an agent changed, refine a single property and undo the request. If a model returns pixels or sound, identify that output as a media asset. Never imply it contains recoverable layers or notes.
++- **A way out.** Open existing material, save a portable project and export a useful deliverable. Show what will be flattened, substituted or omitted before export.
++
++<!-- page -->
++
++## One SDK, several ways to use it
++
++The free browser app at [mixframe.dev](https://mixframe.dev/) is the easiest way to experience the SDK. A creator should be able to complete a local editing job without configuring a provider. External inference can require credentials, connectivity or payment. Show those dependencies before a request leaves the device.
++
++| Surface | What it should let someone do |
++| --- | --- |
++| Browser suite | Start from a file or blank document, edit locally, save and export. |
++| Embedded editor | Mount just the required editor, select features, supply storage and providers, and style the shell. |
++| Desktop and mobile | Reuse the web editor with native file access, safe saves and platform-appropriate controls. |
++| Server and CLI | Repeat a documented operation on a project, resolve its assets and render without a mounted UI. |
++| Assistant and MCP | Discover available commands, inspect the selected work, make a bounded change and report the outcome. |
++
++## Where to invest
++
++Prefer work that removes a repeated handoff. For example, a reusable title with an explicit update policy benefits Design, Motion and Video. A fourth title browser benefits one screen. A useful new editor has a distinct primary object, a distinctive editing interaction and a deliverable someone can finish with it.
++
++Keep the SDK useful to a developer who embeds one editor. An image-only host should be able to leave synthesis and 3D code out of its initial load. A server should be able to edit a title without launching a full application. A binary should open a compatible project from the browser without a second document format.
++
++## How to judge progress
++
++For each release, repeat three jobs with small fixtures. Record steps, elapsed time, output and any lost editability. Establish a baseline before setting performance targets.
++
++1. **First use.** Open a local image, edit type and save the result without a network provider.
++2. **Revision.** Change the title in the launch film. Check every intended placement and prove independent copies stayed untouched.
++3. **Automation.** Repeat the change through a headless command. Compare the saved scene and representative frames with the interactive result.
++
++The first job protects the existing suite. The second and third guide expansion. A feature earns its place when the next person can keep working on its output.
++
++---
++
++[Application portfolio](portfolio.md)

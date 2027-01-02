@@ -1,5 +1,7 @@
 # How it is put together
 
+For a source-level walkthrough, see the [architecture audit](platform-audit.md). For proposed changes, start with the [product vision](vision.md) and [target architecture](platform-design.md).
+
 One platform, with an editor for each kind of work on top. The video editor is the first, an image editor the second. Both are lists of the same features. `products/suite` puts several of them behind one front page; `products/suite/apps.ts` is the list of all there are, and adding a line there brings a new one to every suite and to the app.
 
 ## Layers

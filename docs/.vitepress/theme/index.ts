@@ -1,3 +1,4 @@
+import Product from './Product.vue';
 import '@fontsource-variable/instrument-sans/index.css';
 import type { Theme } from 'vitepress';
 import Base from 'vitepress/theme-without-fonts';
@@ -11,6 +12,6 @@ export default {
   extends: Base,
   Layout,
   enhanceApp({ app }) {
-    app.component('Home', Home).component('Sdk', Sdk).component('Downloads', Downloads);
+    app.component('Product', Product).component('Home', Home).component('Sdk', Sdk).component('Downloads', Downloads);
   },
 } satisfies Theme;

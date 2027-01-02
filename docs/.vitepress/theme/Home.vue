@@ -1,286 +1,310 @@
 <script setup lang="ts">
-/** The product page. Every picture is taken from the editors by scripts/shots.mjs. */
 import { withBase } from 'vitepress';
-import { computed, ref } from 'vue';
+import { ref, computed } from 'vue';
+import Reel from './Reel.vue';
+import Launch from './Launch.vue';
+import AssistantDemo from './AssistantDemo.vue';
 import Downloads from './Downloads.vue';
-import { downloads, SYSTEMS, systems } from './downloads';
+import { downloads, systems } from './downloads';
 import Ending from './Ending.vue';
-import Window from './Window.vue';
 
-const VIEWS = [
-  { id: 'cut', name: 'Video', alt: 'The Mixframe video editor with a short film on the timeline' },
-  { id: 'retouch', name: 'Images', alt: 'The Mixframe image editor with tools, layers and effects' },
+const suite = [
+  [
+    'Video Editor',
+    '/shots/video-pro.webp',
+    'Cut on a multitrack timeline with source and program monitors. Trim a scene, grade the footage, animate titles and mix the soundtrack.',
+    '/video-editor/',
+    'video',
+  ],
+  [
+    'Image Editor',
+    '/shots/image-pro.webp',
+    'Open layered Photoshop files, retouch portraits and composite photographs. Build everything from a poster to a multi-page pitch deck.',
+    '/image-editor/',
+    'image',
+  ],
+  [
+    'Generative AI',
+    '/shots/generate.webp',
+    'Generate images, video, music, speech and sound effects inside the editor. Connect your own providers and bring the results into your project.',
+    '/#ai',
+    '',
+  ],
+];
+const selected = ref(0);
+const benefits = [
+  [
+    'Desktop-class editing in a browser',
+    'Mixframe uses your hardware for accelerated graphics, media processing and rendering. Start editing as soon as the page opens.',
+  ],
+  [
+    'Familiar from the first frame',
+    'Keep your keyboard shortcuts from Premiere Pro, Final Cut Pro or Avid. Work with the same bins, tracks and layers you already know.',
+  ],
+  [
+    'Your files, on your machine',
+    'Start cutting straight from local media. Save projects to disk and come back to them without uploading the rushes.',
+  ],
+  [
+    'Free professional tools',
+    'The first export and the hundredth cost the same. No subscription, paid upgrade or watermark.',
+  ],
+  [
+    'AI without vendor lock-in',
+    'Connect your own accounts, change models between jobs or run supported tasks locally.',
+  ],
+  [
+    'Extensible by design',
+    'Write a shader, script a repetitive edit or add a tool with a plugin. The source code is public.',
+  ],
+];
+const transfers = [
   {
-    id: 'assistant',
-    name: 'AI assistant',
-    alt: 'The assistant beside the timeline, after making a shot warmer',
+    name: 'Premiere Pro',
+    file: 'Final Cut Pro 7 XML',
+    title: 'Bring the sequence, including the nests.',
+    text: 'Export Final Cut Pro XML from Premiere. In Mixframe, import the timeline and relink the source media. Cuts, markers, nested sequences and position keyframes can travel this way.',
+    limit:
+      'Grades, effects and masks stay behind. Speed ramps arrive as a series of constant-speed clips. Keep a reference export for comparison.',
+    guide: '/interchange',
+    app: 'video',
+  },
+  {
+    name: 'Photoshop',
+    file: 'PSD / PSB',
+    title: 'Open the layered file. Send back a PSD.',
+    text: 'Drop a PSD or PSB into the image editor. Work with its layers, groups, masks, shapes, type and supported adjustments. Save a new PSD for the next round of notes.',
+    limit:
+      'Missing fonts turn editable type into pixels. Check your fonts first. Lab and multichannel files need conversion before import.',
+    guide: '/image',
+    app: 'image',
+  },
+  {
+    name: 'DaVinci Resolve',
+    file: 'OpenTimelineIO',
+    title: 'Bring the cut across for a recut.',
+    text: 'Export an OTIO timeline and bring the source media with it. Mixframe reads cuts, trims, gaps, dissolves, markers and nested sequences. Check the import notes before starting revisions.',
+    limit:
+      'OTIO interchange here leaves out titles, sound levels and grades. Keep the Resolve project for finishing.',
+    guide: '/interchange',
+    app: 'video',
   },
 ];
-const view = ref('cut');
-const names = computed(() =>
-  systems
-    .map((s) => SYSTEMS[s])
-    .join(', ')
-    .replace(/, ([^,]*)$/, ' and $1'),
-);
-
-interface Request {
-  id: string;
-  say: string;
-  done: string;
-  alt: string;
-}
-const START = { id: 'before', alt: 'A girl balances over a fallen tree in a sunlit forest' };
-const REQUESTS: Request[] = [
-  {
-    id: 'warm',
-    say: 'Make it warmer',
-    done: 'Raised the temperature and lifted the exposure.',
-    alt: 'The same shot in warm evening light',
-  },
-  {
-    id: 'night',
-    say: 'Turn day into night',
-    done: 'Cooled the color, dropped the exposure, added a vignette.',
-    alt: 'The same shot, dark and blue, as if by moonlight',
-  },
-  {
-    id: 'film',
-    say: 'Give it an old film look',
-    done: 'Took out the color, added contrast and grain.',
-    alt: 'The same shot in black and white with grain',
-  },
-  {
-    id: 'captions',
-    say: 'Add captions',
-    done: 'Added a caption track in the Punch style.',
-    alt: 'The same shot with bold captions, the spoken word in yellow',
-  },
-];
-const now = ref<{ id: string; alt: string }>(START);
-const was = ref<{ id: string; alt: string }>(START);
-const wipes = ref(0);
-const urlOf = (id: string): string => withBase(`/shots/ask-${id}.webp`);
-const asked = computed(() => REQUESTS.find((r) => r.id === now.value.id));
-async function ask(r: Request): Promise<void> {
-  const next = now.value.id === r.id ? START : r;
-  const image = new Image();
-  image.src = urlOf(next.id);
-  await image.decode().catch(() => {});
-  was.value = now.value;
-  now.value = next;
-  wipes.value++;
-}
-
-const TOOLS = [
-  ['Precise trimming', 'Ripple, roll, slip and slide edits, speed ramps and nested sequences.'],
-  ['Color grading', 'Wheels, curves, LUTs, secondaries and scopes.'],
-  ['Motion', 'Keyframes with editable curves, motion blur and corner pinning.'],
-  ['Audio mixing', 'A full mixer, voiceover, and music that ducks under dialogue.'],
-  ['Masks and tracking', 'Draw a mask, feather it, and let it follow the subject.'],
-  ['Effects', 'Dozens of effects and transitions, plus your own in GLSL.'],
-];
-const FILES = ['Premiere Pro', 'DaVinci Resolve', 'Photoshop', 'OTIO', 'XML', 'EDL', 'SRT', 'VTT', 'LUTs'];
+const transferIndex = ref(0);
+const transfer = computed(() => transfers[transferIndex.value]);
 const QUESTIONS = [
-  ['Do I need an account?', 'No. Open Mixframe in your browser and start editing.'],
   [
-    'Where do my files go?',
-    'They stay on your computer. Projects are saved in your browser or in a folder you choose. Media is only sent somewhere when you connect a service, such as an AI model, and use it.',
+    'What’s included for free?',
+    'Both editors, graphic design, the full set of Pro controls and local export. No account or subscription required.',
   ],
   [
-    'Which AI models can I use?',
-    'Models from OpenAI, Anthropic, Google, Hugging Face and OpenRouter, with your own key. You pay the provider directly. Automatic captions and background removal can run on your computer without one.',
+    'Can I work offline?',
+    'The desktop app can edit local media offline. Online libraries, initial model downloads and hosted AI services need a connection.',
   ],
   [
-    'Can I bring projects from other editors?',
-    'Yes. Timelines from Premiere Pro and DaVinci Resolve open as OTIO, Final Cut XML or EDL, and Photoshop files open with their layers.',
+    'Can I bring over a project?',
+    'Open PSD or PSB files for images. For video, export a timeline as OTIO, Final Cut Pro 7 XML or EDL and bring the original media. Check the format notes above for limitations.',
   ],
   [
-    'Which browsers work?',
-    'Current versions of Chrome and Edge work best. Safari and Firefox have what it needs, but have had less testing.',
+    'Is Mixframe open source?',
+    'Mixframe is source-available under FSL-1.1-MIT. Each release converts to the MIT license after two years.',
+  ],
+  [
+    'What happens when I switch to Pro?',
+    'The workspace changes. You get the full editing controls on the same project, with no upgrade fee. Switch back to Simple or Standard from the View menu.',
+  ],
+  [
+    'Do I need an account to export?',
+    'No. Open the editor, work locally and export without signing in. The free app adds no watermark.',
+  ],
+  [
+    'Does my footage leave my computer?',
+    'Local editing and rendering happen on your device. A cloud model receives the inputs you send it. You can download models for local transcription and background removal on supported devices.',
+  ],
+  [
+    'Do I have to buy AI credits?',
+    'Mixframe does not sell you credits to edit. The assistant needs a connected language model. If you use a paid service for chat or generation, you pay that provider directly.',
+  ],
+  [
+    'Can I use my own shortcuts and effects?',
+    'Choose a keyboard preset or remap individual keys. In Pro, use Choose features to tailor the workspace. You can also write your own GLSL effects.',
+  ],
+  [
+    'Which browser should I use?',
+    'Start with a current version of Chrome or Edge. Safari and Firefox have had less testing.',
   ],
 ];
 </script>
 
 <template>
-  <div class="landing">
+  <div class="landing studio suite">
     <header class="hero">
-      <h1>Video and image editing, with AI built in</h1>
-      <p>
-        Mixframe is a complete creative suite in your browser. Cut, grade, caption and design by hand, or
-        describe the edit and let AI do it for you.
-      </p>
-      <div class="acts">
-        <a class="act main" :href="withBase('/app/')" target="_self">Start creating</a>
-        <a v-if="downloads.length" class="act" href="#download">Download for {{ names }}</a>
-        <a v-else class="act" href="#features">See what it does</a>
+      <div class="wrap intro">
+        <h1>Professional creative software, rebuilt for the web.</h1>
+        <p>
+          Video editing, image editing, graphic design and generative AI in a free, extensible creative suite
+          that runs on your own hardware.
+        </p>
+        <Launch />
+        <small>Free to use · No subscription · No account required</small>
       </div>
-      <p class="fine">No account. No install.</p>
+      <Reel />
     </header>
-
-    <section class="stage" aria-label="Mixframe">
-      <div class="tabs" role="group" aria-label="Choose a view">
-        <button
-          v-for="v in VIEWS"
-          :key="v.id"
-          type="button"
-          :aria-pressed="view === v.id"
-          @click="view = v.id"
-        >
-          {{ v.name }}
-        </button>
-      </div>
-      <Window
-        v-for="v in VIEWS"
-        v-show="view === v.id"
-        :key="v.id"
-        :shot="v.id"
-        :alt="v.alt"
-        :eager="v.id === 'cut'"
-      />
-    </section>
-
-    <section id="features" class="feature center">
-      <h2>Describe the edit. Watch it happen.</h2>
-      <p>
-        The assistant works on your real timeline. Every change it makes is an ordinary edit you can adjust,
-        and one undo takes it all back.
-      </p>
-      <div class="ask">
-        <div class="screen">
-          <img :src="urlOf(was.id)" alt="" width="1920" height="804" loading="lazy" />
-          <div :key="wipes" class="wipe" :class="{ still: !wipes }">
-            <img :src="urlOf(now.id)" :alt="now.alt" width="1920" height="804" loading="lazy" />
+    <section class="wrap spread">
+      <div class="headline"><h2>The creative suite</h2></div>
+      <div class="exhibit">
+        <div class="selector">
+          <div v-for="([title, , copy, href, app], i) in suite" :key="title">
+            <button :aria-pressed="selected === i" @click="selected = i">
+              {{ title }} <span>{{ selected === i ? '−' : '+' }}</span>
+            </button>
+            <div v-if="selected === i">
+              <p>{{ copy }}</p>
+              <a class="textlink" :href="withBase(href)">Explore {{ app ? title : 'AI' }} →</a>
+              <a v-if="app" class="textlink" :href="withBase('/app/?app=' + app)" target="_self">Launch ↗</a>
+            </div>
           </div>
         </div>
-        <div class="requests" role="group" aria-label="Try a request">
-          <button
-            v-for="r in REQUESTS"
-            :key="r.id"
-            type="button"
-            :aria-pressed="now.id === r.id"
-            @click="ask(r)"
-          >
-            {{ r.say }}
-          </button>
-        </div>
-        <p class="fine" aria-live="polite">
-          {{ asked ? asked.done : 'Pick one to try it. These are real results, rendered in Mixframe.' }}
-        </p>
+        <img
+          class="window"
+          :key="selected"
+          :src="withBase(suite[selected][1])"
+          :alt="suite[selected][0] + ' workspace'"
+          width="1440"
+          height="900"
+        />
       </div>
     </section>
-
-    <section class="feature split">
-      <div>
-        <h2>Generate what you didn’t shoot</h2>
+    <section class="band">
+      <div class="wrap spread">
+        <h2>Why Mixframe?</h2>
+        <div class="points">
+          <div v-for="([title, copy], i) in benefits" :key="title">
+            <span class="format">0{{ i + 1 }}</span>
+            <h3>{{ title }}</h3>
+            <p>{{ copy }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <AssistantDemo />
+    <section id="ai" class="wrap spread">
+      <div class="headline">
+        <h2>Generative AI, integrated into production.</h2>
         <p>
-          Create video, images, voiceover, music and sound effects without leaving your project. Results land
-          right on the timeline.
+          Try a different background, fill a gap in the cut or audition a voiceover with the rest of the scene
+          playing.
         </p>
-        <ul>
-          <li>Text to video, image to video, extend and reframe</li>
-          <li>Voiceover, voice cloning, dubbing and lip sync</li>
-          <li>Bring your own models from the providers you trust</li>
-        </ul>
       </div>
-      <Window shot="generate" alt="Generating a video clip from a description, beside the timeline" />
-    </section>
-
-    <section class="feature split turned">
-      <div>
-        <h2>Captions in one click</h2>
-        <p>Turn speech into captions that stay in sync through every cut, then pick a style that fits.</p>
-        <ul>
-          <li>Ten animated styles with word-by-word highlighting</li>
-          <li>Transcribes on your own computer, so audio stays private</li>
-          <li>Import and export SRT and VTT</li>
-        </ul>
-      </div>
-      <Window shot="captions" alt="Animated captions, with the caption styles open beside the picture" />
-    </section>
-
-    <section class="feature center">
-      <h2>Professional tools, when you want them</h2>
-      <p>
-        Start in Simple mode. Switch to Standard or Pro in the same project whenever you need more control.
-      </p>
-      <Window shot="grade" alt="Pro mode, with color controls, trim tools and a program monitor" />
-      <dl class="tools">
-        <div v-for="[name, text] in TOOLS" :key="name">
-          <dt>{{ name }}</dt>
-          <dd>{{ text }}</dd>
+      <div class="points">
+        <div>
+          <h3>Images</h3>
+          <p>Generate a backdrop for a portrait and layer it behind your subject.</p>
         </div>
-      </dl>
-    </section>
-
-    <section class="feature split">
-      <div>
-        <h2>Design in the same place</h2>
-        <p>Make the thumbnail, the poster and the social posts without switching apps.</p>
-        <ul>
-          <li>Layers, masks, brushes and retouching</li>
-          <li>One-click background removal</li>
-          <li>Every size of a design at once, in your brand’s colors and fonts</li>
-        </ul>
+        <div>
+          <h3>Video</h3>
+          <p>Turn a still into a moving shot and trim it into the sequence.</p>
+        </div>
+        <div>
+          <h3>Audio</h3>
+          <p>Create a scratch narration, music bed or sound effect and mix it against picture.</p>
+        </div>
       </div>
-      <Window shot="retouch" alt="The image editor with a group portrait, its title and its layers" />
-    </section>
-
-    <section class="feature split turned">
-      <div>
-        <h2>Make one. Publish hundreds.</h2>
-        <p>Turn any project into a template, choose what can change, and lock the rest.</p>
-        <ul>
-          <li>Fill templates in with a simple form</li>
-          <li>Make one video per row of a spreadsheet</li>
-          <li>Start from openers, lower thirds, quotes and promos</li>
-        </ul>
+      <div class="models">
+        <h3>Choose your models</h3>
+        <p>
+          Connect OpenAI, Anthropic, Google, Hugging Face, OpenRouter or a compatible endpoint. Use separate
+          providers for the assistant and generation. Providers may charge for usage.
+        </p>
+        <a class="textlink" :href="withBase('/models')">See supported connections →</a>
       </div>
-      <Window shot="templates" alt="Templates for openers, names, quotes and products" />
     </section>
-
-    <section class="files">
-      <h2>Works with what you already use</h2>
-      <ul>
-        <li v-for="f in FILES" :key="f">{{ f }}</li>
-      </ul>
+    <section class="wrap spread migration" id="compatibility">
+      <div class="headline">
+        <h2>Part of your existing workflow.</h2>
+        <p>
+          Bring over PSD, PSB, OTIO, XML, EDL, SRT, VTT, Lottie and LUT files. Choose an app to see what needs
+          a second look.
+        </p>
+      </div>
+      <div class="looks" role="group" aria-label="Where is your project now?">
+        <button
+          v-for="(origin, i) in transfers"
+          :key="origin.name"
+          type="button"
+          :aria-pressed="transferIndex === i"
+          @click="transferIndex = i"
+        >
+          {{ origin.name }}
+        </button>
+      </div>
+      <div class="transfer" aria-live="polite">
+        <div>
+          <span class="format">{{ transfer.file }}</span>
+          <h3>{{ transfer.title }}</h3>
+          <a class="textlink" :href="withBase('/app/?app=' + transfer.app)" target="_self"
+            >Open the {{ transfer.app }} editor <span aria-hidden="true" class="go"></span
+          ></a>
+        </div>
+        <div>
+          <p>{{ transfer.text }}</p>
+          <p><strong>Check before delivery.</strong> {{ transfer.limit }}</p>
+          <a class="textlink" :href="withBase(transfer.guide)"
+            >Format details <span class="go" aria-hidden="true"></span
+          ></a>
+        </div>
+      </div>
     </section>
-
-    <section v-if="downloads.length" id="download" class="feature center">
-      <h2>Get Mixframe for your desktop</h2>
-      <p>The same suite as a native app. Your projects and footage stay in folders on your disk.</p>
+    <section class="wrap spread help">
+      <div class="files">
+        <h2>Built for creative independence.</h2>
+        <p>
+          Creative software has become increasingly fragmented across subscriptions, proprietary ecosystems
+          and cloud services. Even basic control over where files live, how work gets processed and which AI
+          models you can use depends on the software you pay for.
+        </p>
+        <p>We built Mixframe around a different set of priorities.</p>
+        <p>
+          Professional creative tools should be freely accessible. Your projects should remain on hardware you
+          control. You should be able to choose your own services, extend your software and continue working
+          without maintaining a subscription.
+        </p>
+        <p>That’s why Mixframe exists.</p>
+        <a class="textlink" href="https://github.com/mixframe-dev/mixframe">View on GitHub ↗</a>
+      </div>
+      <section class="questions">
+        <h2>Using Mixframe</h2>
+        <div>
+          <details v-for="[q, a] in QUESTIONS" :key="q">
+            <summary>{{ q }}</summary>
+            <p>{{ a }}</p>
+          </details>
+        </div>
+      </section>
+    </section>
+    <section v-if="downloads.length" class="wrap install">
+      <h2>Keep the project on disk.</h2>
+      <p>
+        In the desktop app, your project, generated media and automatic backups live together in a folder.
+        Original footage stays where you put it.
+      </p>
       <Downloads />
       <p v-if="systems.includes('macos')" class="fine">
         If macOS says it can’t check the app, allow it under System Settings, Privacy &amp; Security.
       </p>
     </section>
-
-    <section class="questions">
-      <h2>Questions and answers</h2>
-      <div>
-        <details v-for="[q, a] in QUESTIONS" :key="q">
-          <summary>{{ q }}</summary>
-          <p>{{ a }}</p>
-        </details>
-      </div>
-    </section>
-
     <section class="closing">
-      <h2>Start your next project</h2>
-      <p>Open Mixframe and drop in your footage. It takes a few seconds.</p>
-      <div class="acts">
-        <a class="act main" :href="withBase('/app/')" target="_self">Start creating</a>
-      </div>
+      <img class="closing-image" alt="" loading="lazy" :src="withBase('/studio/ridge.webp')" />
+      <h2>Get Mixframe</h2>
+      <Launch />
     </section>
-
-    <section class="builders">
+    <section class="wrap builders">
       <div>
-        <h2>Building your own product?</h2>
-        <p>Add Mixframe’s editors to your app with the SDK.</p>
+        <h2>Building creative software?</h2>
+        <p>Embed the editors, extend their tools or render projects from the command line.</p>
       </div>
       <a class="act" :href="withBase('/sdk/')">Explore the SDK</a>
     </section>
-
     <Ending />
   </div>
 </template>

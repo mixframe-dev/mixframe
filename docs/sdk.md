@@ -2,8 +2,8 @@
 layout: page
 sidebar: false
 title: Mixframe SDK
-titleTemplate: Add a video and image editor to your product
-description: Give your users a complete video and image editor inside your own app, with your brand, your storage and your AI models.
+titleTemplate: Embeddable editors, editing commands and Node rendering
+description: Embed the Mixframe video and image editors, automate edits through commands and MCP, and render in a browser or Node.
 ---
 
 <Sdk>
@@ -19,6 +19,14 @@ const editor = await Mixframe.create('#editor', {
   places: { browser: true, folder: true },
 });
 await editor.addDefaultAssetSources();
+```
+
+```js [Image]
+import ImageEditor from '@mixframe/sdk/image';
+
+const editor = await ImageEditor.create('#editor');
+await editor.addDefaultAssetSources();
+await editor.openImage('/poster.jpg');
 ```
 
 ```html [HTML]

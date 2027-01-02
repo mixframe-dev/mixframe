@@ -40,8 +40,17 @@ export default defineConfig({
     search: { provider: 'local' },
     outline: [2, 3],
     nav: [
-      { text: 'Docs', link: '/start', activeMatch: '^/(?!$|sdk/)' },
+      {
+        text: 'Products',
+        items: [
+          { text: 'Video Editor', link: '/video-editor/' },
+          { text: 'Image Editor', link: '/image-editor/' },
+          { text: 'Graphic Design', link: '/image-editor/#design' },
+        ],
+      },
+      { text: 'AI', link: '/#ai' },
       { text: 'SDK', link: '/sdk/' },
+      { text: 'Docs', link: '/start', activeMatch: '^/(?!$|sdk/|video-editor/|image-editor/)' },
       ...(downloads.length ? [{ text: 'Download', link: '/#download' }] : []),
     ],
     socialLinks: [{ icon: 'github', link: SOURCE }],
@@ -91,6 +100,18 @@ export default defineConfig({
           { text: 'Exporting and rendering', link: '/rendering' },
           { text: 'How it is put together', link: '/architecture' },
           { text: 'Hosting this website', link: '/hosting' },
+        ],
+      },
+      {
+        text: 'Building Mixframe',
+        items: [
+          { text: 'Product vision and strategy', link: '/vision' },
+          { text: 'Application portfolio', link: '/portfolio' },
+          { text: 'Current architecture audit', link: '/platform-audit' },
+          { text: 'Target architecture', link: '/platform-design' },
+          { text: 'Technical integration strategy', link: '/integration-strategy' },
+          { text: 'Implementation roadmap', link: '/platform-roadmap' },
+          { text: 'Agent development handbook', link: '/agent-handbook' },
         ],
       },
     ],

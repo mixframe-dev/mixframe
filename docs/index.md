@@ -2,8 +2,8 @@
 layout: page
 sidebar: false
 title: Mixframe
-titleTemplate: Video and image editor with built-in AI
-description: Mixframe is a complete creative suite in your browser. Edit video and images by hand, or describe the edit and let AI do it.
+titleTemplate: Free video editing, photo compositing and design
+description: Edit video, composite layered images and design presentations locally. Free Pro controls, custom shaders and your choice of AI models.
 ---
 
 <Home />

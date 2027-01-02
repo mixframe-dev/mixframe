@@ -2,7 +2,7 @@
  * Takes the website's pictures from the app itself, so they always show how it looks now.
  *   npm run make:shots                       builds the demo, and renews docs/public/shots
  *   node scripts/shots.mjs <app> <folder>    of an app that is built already; scripts/site.mjs does this with DOCS_SHOTS=true
- * Everything shown is the editor at work on the sample film. Only the answer in the assistant's picture comes
+ * Everything shown is the editor at work on the sample film or the downloadable poster. Only the answer in the assistant's picture comes
  * from a script, because there is no model to ask; the edit it makes is a real one.
  */
 import { createReadStream, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -119,7 +119,7 @@ try {
         const editor = window.editor ?? window.suite.editor;
         window.suite ??= { editor };
         const { home } = editor;
-        await home.begin(home.options.starters.find((s) => s.id === starter));
+        if (starter) await home.begin(home.options.starters.find((s) => s.id === starter));
         editor.ui.setPreset(level);
       },
       [starter, level],
@@ -151,6 +151,75 @@ try {
   const press = (name) => page.getByRole('button', { name, exact: true }).first().click();
   const LOG = 4.4;
 
+  // Product pages and suite switcher. Open the same PSD visitors download.
+  await open('image', null, 'advanced');
+  await page.route('**/Pace.psd', (route) =>
+    route.fulfill({ path: join(ROOT, 'docs/public/studio/Pace.psd') }),
+  );
+  await page.evaluate(async () => {
+    const {
+      actions,
+      ui,
+      engine: { block, scene },
+    } = window.suite.editor;
+    const file = new File([await (await fetch('/Pace.psd')).blob()], 'Pace.psd');
+    await actions.run('psd.open', file);
+    ui.setPreset('advanced');
+    if (block.getChildren(scene.getCurrentPage()).length !== 5)
+      throw new Error('Expected five poster layers');
+  });
+  await shot('image-pro');
+
+  // Export each layer from the opened document so the interactive poster stays in sync.
+  const poster = {
+    'Lilac paper': 'pace-paper',
+    'Pace lettering': 'pace-type',
+    'Ground shadow': 'pace-shadow',
+    'Tangerine runner': 'pace',
+    'Edition and trim': 'pace-edition',
+  };
+  for (const [name, file] of Object.entries(poster)) {
+    await page.evaluate((name) => {
+      const { block, scene } = window.suite.editor.engine;
+      const layers = block.getChildren(scene.getCurrentPage());
+      if (!layers.some((id) => block.getName(id) === name)) throw new Error('Missing poster layer ' + name);
+      for (const id of layers) block.setVisible(id, block.getName(id) === name);
+    }, name);
+    await frame(file);
+  }
+
+  await open('video', 'sample', 'advanced');
+  await at(LOG);
+  await page.locator('b[title="The hills"]').first().dblclick();
+  await page.mouse.move(0, 0);
+  await shot('video-pro');
+
+  // --- the image editor ---
+  await open('image', 'sprite-fright', 'advanced', [1280, 800]);
+  await frame('photo-before');
+  await page.evaluate(() => {
+    const { block: B, scene } = window.suite.editor.engine;
+    const sheet = scene.getCurrentPage();
+    const [picture] = B.getChildren(sheet);
+    B.appendEffect(picture, B.createEffect('vignette', true));
+  });
+  await frame('photo-after');
+  await page.evaluate(() => {
+    const { block: B, scene, store } = window.suite.editor.engine;
+    const sheet = scene.getCurrentPage();
+    const [picture] = B.getChildren(sheet);
+    const title = B.create('text', true);
+    B.replaceText(title, 'The kids are not alright');
+    B.appendChild(sheet, title);
+    B.setTextFontSize(title, 74);
+    B.setTextFontWeight(title, 'bold');
+    B.setTextColor(title, { r: 1, g: 1, b: 1, a: 1 });
+    B.setWidthMode(title, 'Auto');
+    B.setHeightMode(title, 'Auto');
+    B.setPosition(title, 60, 540);
+    store.select([picture]);
+  });
+  await shot('retouch');
   // --- the video editor ---
   await open('video', 'sample');
   await at(LOG);
@@ -300,25 +369,6 @@ try {
   await page.locator('.panel.right').getByText('Color', { exact: true }).first().click();
   await shot('grade');
 
-  // --- the image editor ---
-  await open('image', 'sprite-fright', 'advanced', [1280, 800]);
-  await page.evaluate(() => {
-    const { block: B, scene, store } = window.suite.editor.engine;
-    const sheet = scene.getCurrentPage();
-    const [picture] = B.getChildren(sheet);
-    B.appendEffect(picture, B.createEffect('vignette', true));
-    const title = B.create('text', true);
-    B.replaceText(title, 'The kids are not alright');
-    B.appendChild(sheet, title);
-    B.setTextFontSize(title, 74);
-    B.setTextFontWeight(title, 'bold');
-    B.setTextColor(title, { r: 1, g: 1, b: 1, a: 1 });
-    B.setWidthMode(title, 'Auto');
-    B.setHeightMode(title, 'Auto');
-    B.setPosition(title, 60, 540);
-    store.select([picture]);
-  });
-  await shot('retouch');
   if (problems.length) {
     throw new Error(`The app reported errors: ${problems.join('; ')}`);
   }

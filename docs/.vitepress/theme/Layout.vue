@@ -8,7 +8,9 @@ const { Layout } = Base;
 <template>
   <Layout>
     <template #nav-bar-content-after>
-      <a class="to-app" :href="withBase('/app/')" target="_self">Open the app</a>
+      <a class="to-app" :href="withBase('/app/')" target="_self"
+        ><span class="wide-launch">Launch Mixframe</span><span class="compact-launch">Launch</span></a
+      >
     </template>
   </Layout>
 </template>

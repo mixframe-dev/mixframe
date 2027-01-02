@@ -114,6 +114,10 @@ To handle saving and exporting yourself, use `callbacks: { onSave, onLoad, onExp
 | [Commands and plugins](./docs/plugins.md)                                                | Effects, importers, tools for agents                              |
 | [A website for it](./docs/hosting.md)                                                    | The product, the app, the SDK and these guides on any static host |
 
+## Building Mixframe
+
+Read the [product vision](docs/vision.md) and [application portfolio](docs/portfolio.md) for the direction of the suite. The [architecture audit](docs/platform-audit.md) describes the current implementation. The [target architecture](docs/platform-design.md), [integration experiments](docs/integration-strategy.md) and [roadmap](docs/platform-roadmap.md) cover proposed work. Use the [development handbook](docs/agent-handbook.md) to plan and verify a change.
+
 ## Develop
 
 ```sh

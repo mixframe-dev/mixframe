@@ -12,138 +12,191 @@ const LOOKS = [
   { id: 'sdk-simple', name: 'Simplified', alt: 'The same editor in Simple mode, with fewer tools' },
 ];
 const look = ref('cut');
-const copied = ref(false);
+const status = ref('Copy');
+let reset: ReturnType<typeof setTimeout>;
 async function copy(): Promise<void> {
-  await navigator.clipboard.writeText('npm install @mixframe/sdk');
-  copied.value = true;
-  setTimeout(() => (copied.value = false), 1600);
+  try {
+    await navigator.clipboard.writeText('npm install @mixframe/sdk');
+    status.value = 'Copied';
+  } catch {
+    status.value = 'Select to copy';
+  }
+  clearTimeout(reset);
+  reset = setTimeout(() => (status.value = 'Copy'), 2500);
 }
+const setups: Record<string, string> = {
+  cut: "{ theme: { mode: 'dark' } }",
+  'sdk-light': "{ theme: 'light' }",
+  'sdk-brand': "{ theme: { mode: 'dark', accent: '#ff7a45', background: '#1b1512', radius: 6 } }",
+  'sdk-simple': "{ ui: { preset: 'minimal' } }",
+};
 const PARTS: [string, string, string][] = [
   [
-    'Match your brand',
-    'Set colors, fonts and corners with one theme object. Replace any part of the interface with your own.',
+    'Add a command',
+    'Register a command with typed inputs. Give the same operation to a button, a script and the assistant.',
+    '/plugins',
+  ],
+  [
+    'Connect an agent',
+    'Let an MCP client inspect a scene and call editing tools. Add a host tool that searches your own footage library.',
+    '/assistant',
+  ],
+  [
+    'Replace a panel',
+    'Use slots to replace the media library or a single track header. Keep the timeline and its selection behavior.',
     '/theming',
   ],
   [
-    'Show only what you need',
-    'Three modes and a switch for every feature, from a caption tool to a full editing suite.',
-    '/interface',
+    'Connect a model',
+    'Supply a function or endpoint. Mixframe builds the input form and tracks the job. The inference module also runs without an editor.',
+    '/inference',
   ],
   [
-    'Use any AI model',
-    'Connect models as functions or endpoints. Mixframe draws the forms and tracks the jobs.',
-    '/models',
+    'Store projects',
+    'Route media uploads to your bucket and project saves to your database. Or use browser storage for a local workflow.',
+    '/projects',
   ],
   [
-    'Keep your own storage',
-    'Save to your bucket and database, with autosave, versions and crash recovery included.',
-    '/backend',
+    'Render in Node',
+    'Install the native dependencies to render without a browser, or run the Chrome backend to use its media pipeline.',
+    '/rendering',
   ],
-  [
-    'Automate everything',
-    'Every action is a command. Script it, or hand it to an agent over MCP.',
-    '/plugins',
-  ],
-  ['Render anywhere', 'Export in the browser with no servers, or run the same engine in Node.', '/rendering'],
 ];
 const USES = [
-  ['Marketing platforms', 'Let teams adapt campaign videos without breaking the brand.'],
-  ['Social and creator tools', 'Give users captions, trims and resizing right where they publish.'],
-  ['AI products', 'Put a real editor behind your model’s output.'],
-  ['Learning and media', 'Trim, title and caption without sending anyone to another app.'],
+  [
+    '01   Design the master',
+    'Give a producer the full video editor. In Pro, mark the market name, offer and end-card artwork as editable template fields.',
+  ],
+  [
+    '02   Limit the revision',
+    'Open the template with the Adopter role. Local teams can change the fields you exposed while the approved timing stays locked.',
+  ],
+  [
+    '03   Render each market',
+    'Pass a CSV to the CLI. Mixframe checks the rows before the first render, then writes one file per row.',
+  ],
 ];
 </script>
 
 <template>
-  <div class="landing">
+  <div class="landing developer">
     <header class="hero">
-      <h1>Add a video and image editor to your product</h1>
-      <p>
-        The Mixframe SDK gives your users a complete creative suite inside your app. Add it with one import,
-        make it look like yours, and connect your own storage and AI.
-      </p>
-      <div class="acts">
-        <a class="act main" :href="withBase('/start')">Read the docs</a>
-        <a class="act" :href="withBase('/app/')" target="_self">Try the demo</a>
+      <div class="wrap">
+        <div class="intro">
+          <div class="eyebrow">Mixframe SDK</div>
+          <h1>Mixframe<br />in your app.</h1>
+          <p>
+            Embed the video timeline or layered image editor. Run edits from TypeScript or an MCP agent, then
+            render the saved project in a browser or Node.
+          </p>
+          <div class="acts">
+            <a class="act main" :href="withBase('/start')"
+              >Read the docs <span aria-hidden="true" class="go"></span
+            ></a>
+            <a class="act" :href="withBase('/app/')" target="_self">Try the demo</a>
+          </div>
+          <div class="command">
+            <code>npm install @mixframe/sdk</code>
+            <button type="button" aria-label="Copy the install command" @click="copy">
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <rect x="5" y="5" width="9" height="9" rx="2" />
+                <path d="M10 3V2H2v8h1" />
+              </svg>
+              <span aria-live="polite">{{ status }}</span>
+            </button>
+          </div>
+        </div>
+        <div class="stack" aria-hidden="true">
+          <img :src="withBase('/studio/stack.webp')" alt="" fetchpriority="high" />
+        </div>
       </div>
-      <button
-        type="button"
-        class="command"
-        :aria-label="copied ? 'Copied' : 'Copy the install command'"
-        @click="copy"
-      >
-        <code>npm install @mixframe/sdk</code><span>{{ copied ? 'Copied' : 'Copy' }}</span>
-      </button>
     </header>
-
-    <section class="stage" aria-label="Looks of the editor">
-      <div class="tabs" role="group" aria-label="Choose a look">
-        <button
-          v-for="l in LOOKS"
-          :key="l.id"
-          type="button"
-          :aria-pressed="look === l.id"
-          @click="look = l.id"
-        >
-          {{ l.name }}
-        </button>
+    <section class="wrap spread stage" aria-label="Editor themes">
+      <div class="headline">
+        <h2>One cut, four configurations.</h2>
+        <div class="looks" role="group" aria-label="Choose a look">
+          <button
+            v-for="l in LOOKS"
+            :key="l.id"
+            type="button"
+            :aria-pressed="look === l.id"
+            :data-look="l.id"
+            @click="look = l.id"
+          >
+            {{ l.name }}
+          </button>
+        </div>
       </div>
-      <Window
-        v-for="l in LOOKS"
-        v-show="look === l.id"
-        :key="l.id"
-        :shot="l.id"
-        :alt="l.alt"
-        :eager="l.id === 'cut'"
-      />
-    </section>
-
-    <section class="feature split code">
-      <div>
-        <h2>Running in minutes</h2>
-        <p>
-          Use plain JavaScript, a web component or Vue. Editing, playback and export all happen in the
-          browser, so there’s no backend to set up.
-        </p>
-        <ul>
-          <li>Works in any framework</li>
-          <li>Typed API for everything in the interface</li>
-          <li>One editor, or both behind a front page</li>
-        </ul>
+      <div class="swatch" :data-look="look">
+        <Window v-for="l in LOOKS" v-show="look === l.id" :key="l.id" :shot="l.id" :alt="l.alt" />
       </div>
-      <div class="vp-doc sample"><slot name="code" /></div>
+      <pre
+        class="setup-code"
+        aria-live="polite"
+      ><code>await Mixframe.create('#editor', {{ setups[look] }})</code></pre>
     </section>
-
-    <section class="feature center">
-      <h2>Built to be made your own</h2>
-      <p>Start with the defaults and change as much as you like.</p>
-      <div class="tools links">
+    <section class="proof">
+      <div class="wrap spread code">
+        <div>
+          <h2>Mount one editor or both.</h2>
+          <p>
+            Choose a JavaScript entry point, a web component or the Vue wrapper. The suite loads each editor
+            when the user opens it. Local playback and export work without a render server.
+          </p>
+          <a class="textlink" :href="withBase('/start')"
+            >Follow the quickstart <span aria-hidden="true" class="go"></span
+          ></a>
+        </div>
+        <div class="vp-doc sample"><slot name="code" /></div>
+      </div>
+    </section>
+    <section class="wrap spread">
+      <div class="headline">
+        <h2>Beyond the embed</h2>
+        <p>A host can replace the interface a piece at a time and keep using the same project format.</p>
+      </div>
+      <div class="links">
         <a v-for="[name, text, to] in PARTS" :key="name" :href="withBase(to)">
           <b>{{ name }}</b>
           <span>{{ text }}</span>
         </a>
       </div>
     </section>
-
-    <section class="feature split uses">
-      <div>
-        <h2>What teams build with it</h2>
-        <p>Anywhere people make or change media, they can do it without leaving your product.</p>
-      </div>
+    <section class="wrap uses">
+      <h2>One approved spot. A file for every market.</h2>
       <dl>
         <div v-for="[name, text] in USES" :key="name">
           <dt>{{ name }}</dt>
           <dd>{{ text }}</dd>
         </div>
+        <div>
+          <pre
+            class="setup-code"
+          ><code>npx @mixframe/sdk render template.json --values markets.csv -o out/spot.mp4</code></pre>
+          <a class="textlink" :href="withBase('/templates')"
+            >Template fields and roles <span class="go" aria-hidden="true"></span
+          ></a>
+        </div>
       </dl>
     </section>
-
     <section class="closing">
-      <h2>See it in your own app</h2>
-      <p>The source is open to read and change. Every release becomes MIT after two years.</p>
+      <h2>Inspect the SDK source.</h2>
+      <p>
+        Mixframe uses FSL-1.1-MIT, which restricts competing uses. Each version becomes available under MIT
+        two years after release.
+      </p>
       <div class="acts">
-        <a class="act main" :href="withBase('/start')">Read the docs</a>
-        <a class="act" href="https://github.com/mixframe-dev/mixframe">View on GitHub</a>
+        <a class="act main" :href="withBase('/start')">Integration guide</a>
+        <a class="act" href="https://github.com/mixframe-dev/mixframe/blob/main/LICENSE">Read the license</a
+        ><a class="act" href="https://github.com/mixframe-dev/mixframe">GitHub</a>
       </div>
     </section>
 
